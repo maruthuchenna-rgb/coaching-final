@@ -1,0 +1,431 @@
+/* --- SAAS DASHBOARD LAYOUT & COMPONENTS --- */
+
+.dashboard-body {
+  background-color: var(--deep-dark) !important;
+  color: var(--white) !important;
+  font-family: var(--font-primary);
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+.dashboard-body .text-muted {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.dashboard-wrapper {
+  display: flex;
+  min-height: 100vh;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* --- SIDEBAR --- */
+.dashboard-sidebar {
+  width: 260px;
+  background-color: var(--primary-dark);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  transition: var(--transition-smooth);
+}
+
+.sidebar-brand {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.sidebar-brand-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+.sidebar-brand-name span {
+  color: var(--primary-accent);
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 20px 0;
+  margin-bottom: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+.sidebar-item {
+  margin: 4px 16px;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition-fast);
+}
+.sidebar-link i {
+  width: 20px;
+  font-size: 1rem;
+  text-align: center;
+  transition: var(--transition-fast);
+}
+.sidebar-link:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.03);
+}
+.sidebar-link.active {
+  color: var(--deep-dark);
+  background: var(--primary-gradient);
+  font-weight: 700;
+}
+.sidebar-link.active i {
+  color: var(--deep-dark);
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.sidebar-user-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sidebar-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-accent);
+}
+.sidebar-user-info {
+  flex: 1;
+  min-width: 0;
+}
+.sidebar-user-name {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidebar-user-role {
+  font-size: 0.6875rem;
+  color: var(--muted-text);
+}
+
+/* --- MAIN CONTENT AREA --- */
+.dashboard-content {
+  flex: 1;
+  margin-left: 260px;
+  padding: 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Navbar inside Dashboard */
+.dashboard-top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+.dashboard-title-box h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+.dashboard-title-box p {
+  font-size: 0.875rem;
+  color: var(--muted-text);
+  margin-bottom: 0;
+}
+
+.dashboard-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Search Bar */
+.db-search-bar {
+  position: relative;
+  width: 260px;
+}
+.db-search-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-sm);
+  padding: 8px 12px 8px 36px;
+  color: var(--white);
+  font-size: 0.8125rem;
+  transition: var(--transition-fast);
+}
+.db-search-input:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+.db-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-text);
+  font-size: 0.8125rem;
+}
+
+/* Notifications Bell */
+.notification-bell-box {
+  position: relative;
+  cursor: pointer;
+}
+.notification-bell {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  transition: var(--transition-fast);
+}
+.notification-bell:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.notification-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary-accent);
+  border-radius: 50%;
+}
+
+/* --- STATS WIDGET CARDS --- */
+.stats-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 35px;
+}
+.stats-card {
+  background: rgba(36, 33, 51, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-md);
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+.stats-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 184, 0, 0.2);
+  background: rgba(36, 33, 51, 0.6);
+}
+.stats-card-val {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.stats-card-label {
+  font-size: 0.8125rem;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+.stats-card-change {
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 5px;
+}
+.stats-card-change.up {
+  color: #00E676;
+}
+.stats-card-change.down {
+  color: #FF1744;
+}
+.stats-card-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255, 184, 0, 0.06);
+  border: 1px solid rgba(255, 184, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-accent);
+  font-size: 1.25rem;
+}
+
+/* --- DASHBOARD SECTION CARDS --- */
+.db-section-card {
+  background: rgba(36, 33, 51, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-md);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.db-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.db-section-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+/* --- TABLE PREMIUM STYLE --- */
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.db-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.db-table td {
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+}
+.db-table tr:hover td {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.db-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.db-badge-success {
+  background: rgba(0, 230, 118, 0.1);
+  color: #00E676;
+}
+.db-badge-warning {
+  background: rgba(255, 184, 0, 0.1);
+  color: var(--primary-accent);
+}
+.db-badge-danger {
+  background: rgba(255, 23, 68, 0.1);
+  color: #FF1744;
+}
+
+/* Mobile Nav bar (initially hidden) */
+.dashboard-mobile-nav {
+  display: none;
+  background: var(--primary-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 15px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  align-items: center;
+  justify-content: space-between;
+}
+.db-menu-toggle {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Circular Progress Chart Simulation */
+.progress-ring-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.35s;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+.progress-ring-text {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Athlete specific cards in Coach dashboard */
+.athlete-profile-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-md);
+  padding: 20px;
+  text-align: center;
+  transition: var(--transition-smooth);
+}
+.athlete-profile-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 184, 0, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+.athlete-profile-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 15px;
+  border: 2px solid var(--primary-accent);
+}
+.athlete-profile-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.athlete-profile-pos {
+  font-size: 0.75rem;
+  color: var(--muted-text);
+  margin-bottom: 12px;
+}
+.athlete-stats-row {
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.8125rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.athlete-stat-box span {
+  display: block;
+}
+.athlete-stat-lbl {
+  color: var(--muted-text);
+  font-size: 0.6875rem;
+}
+.athlete-stat-val {
+  font-weight: 700;
+  color: var(--primary-accent);
+}

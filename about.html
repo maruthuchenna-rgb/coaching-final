@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Stackly Sports Coaching Platform</title>
+  <meta name="description" content="Learn about Stackly Sports' mission to deliver world-class sports coaching across football, basketball, athletics, swimming, and more through expert coaches and data-driven programs.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* ---- About Page Specific ---- */
+    .mission-section { background: var(--deep-dark); }
+    .mission-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      padding: 36px 30px;
+      text-align: center;
+      transition: var(--transition-smooth);
+      height: 100%;
+    }
+    .mission-card:hover {
+      border-color: rgba(255,184,0,0.25);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+    }
+    .mission-icon {
+      width: 72px; height: 72px;
+      background: rgba(255,184,0,0.1);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-accent);
+      font-size: 1.8rem;
+      margin: 0 auto 22px;
+      transition: var(--transition-smooth);
+    }
+    .mission-card:hover .mission-icon {
+      background: var(--primary-gradient);
+      color: var(--deep-dark);
+    }
+    .mission-card h4 { color: var(--white); font-size: 1.1rem; margin-bottom: 12px; }
+    .mission-card p { color: rgba(255,255,255,0.55); font-size: 0.88rem; margin: 0; }
+
+    /* Team cards */
+    .team-member-card {
+      display: block;
+      text-align: center;
+      transition: var(--transition-smooth);
+    }
+    .team-member-card:hover { transform: translateY(-6px); }
+    .team-member-img {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      border: 3px dashed var(--primary-accent);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      animation: spinClockwise 12s linear infinite;
+    }
+    .team-member-card:hover .team-member-img { border-color: var(--primary-accent); }
+    .team-member-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: spinCounterClockwise 12s linear infinite;
+    }
+
+    @keyframes spinClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCounterClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    .team-member-card h5 { color: var(--white); font-size: 1rem; margin-bottom: 4px; }
+    .team-member-card span { color: var(--primary-accent); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* Timeline */
+    .timeline { position: relative; padding: 0 0 20px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--border-color);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+    .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 14px; height: 14px;
+      background: var(--primary-accent);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      border: 3px solid var(--deep-dark);
+      box-shadow: 0 0 0 3px rgba(255,184,0,0.2);
+      z-index: 1;
+      transition: all 0.4s ease;
+    }
+    .timeline-item:hover::before {
+      background: var(--white);
+      box-shadow: 0 0 15px var(--primary-accent), 0 0 0 4px rgba(255,184,0,0.4);
+      transform: translateX(-50%) scale(1.35);
+    }
+    .timeline-content {
+      flex: 1;
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      padding: 24px 26px;
+      transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .timeline-content:hover {
+      border-color: rgba(255, 184, 0, 0.35);
+      box-shadow: 0 15px 35px rgba(255, 184, 0, 0.15);
+    }
+    .timeline-item:nth-child(odd) .timeline-content:hover {
+      transform: translateY(-5px) rotateY(10deg) rotateX(2deg);
+    }
+    .timeline-item:nth-child(even) .timeline-content:hover {
+      transform: translateY(-5px) rotateY(-10deg) rotateX(2deg);
+    }
+    .timeline-year {
+      display: inline-block;
+      background: var(--primary-gradient);
+      color: var(--deep-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      transition: transform 0.4s ease;
+    }
+    .timeline-content:hover .timeline-year {
+      transform: translateZ(25px);
+    }
+    .timeline-content h5 {
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 8px;
+      transition: transform 0.4s ease;
+    }
+    .timeline-content:hover h5 {
+      transform: translateZ(15px);
+    }
+    .timeline-content p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.87rem;
+      margin: 0;
+      transition: transform 0.4s ease;
+    }
+    .timeline-content:hover p {
+      transform: translateZ(8px);
+    }
+    .timeline-spacer { flex: 1; }
+    @media (max-width: 767px) {
+      .timeline::before { left: 14px; }
+      .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; }
+      .timeline-item::before { left: 14px; }
+      .timeline-spacer { display: none; }
+      .timeline-content { margin-left: 36px; }
+      .timeline-item:nth-child(odd) .timeline-content:hover,
+      .timeline-item:nth-child(even) .timeline-content:hover {
+        transform: translateY(-5px) rotateY(0deg) rotateX(0deg);
+      }
+    }
+
+    /* Who We Are Section 3D Animations */
+    .who-we-are-img-container {
+      position: relative;
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      height: 480px;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.6s ease;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .who-we-are-img-container:hover {
+      transform: translateY(-8px) rotateY(-8deg) rotateX(6deg);
+      box-shadow: 20px 30px 50px rgba(255, 184, 0, 0.15), -10px -10px 30px rgba(255,255,255,0.02);
+    }
+    .who-we-are-img-container img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    .who-we-are-img-container:hover img {
+      transform: scale(1.05) translateZ(20px);
+    }
+    .who-we-are-img-container::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(105deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 60%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .who-we-are-img-container:hover::before {
+      transform: translateX(100%);
+    }
+
+    .who-we-are-stat-card {
+      padding: 24px 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+    .who-we-are-stat-card:hover {
+      transform: translateY(-8px) rotateX(10deg) rotateY(-10deg) scale(1.05);
+      border-color: var(--primary-accent);
+      box-shadow: 0 15px 30px rgba(255,184,0,0.15);
+    }
+    .who-we-are-stat-card .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-accent);
+      transition: transform 0.4s ease;
+    }
+    .who-we-are-stat-card:hover .stat-number {
+      transform: translateZ(30px);
+      text-shadow: 0 0 10px rgba(255, 184, 0, 0.4);
+    }
+    .who-we-are-stat-card .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: transform 0.4s ease;
+    }
+    .who-we-are-stat-card:hover .stat-label {
+      transform: translateZ(15px);
+    }
+  </style>
+</head>
+<body class="dark-theme">
+
+  <div id="preloader" class="preloader">
+    <div class="brand-logo"><img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;"></div>
+    <div class="preloader-spinner"></div>
+  </div>
+  <div id="transition-wipe" class="page-transition-wipe"></div>
+
+  <!-- HEADER -->
+  <header class="stackly-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+      <nav class="d-none d-lg-block">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link active">About</a></li>
+          <li class="nav-item"><a href="our-sports.html" class="nav-link">Our Sports</a></li>
+          <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-right">
+        <div class="header-actions d-none d-md-flex">
+          <a href="login.html" class="header-link-login">Login</a>
+          <a href="signup.html" class="btn-stackly btn-stackly-primary px-4 py-2">Get Started</a>
+        </div>
+        <button id="hamburger-btn" class="hamburger-btn d-lg-none" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <button id="mobile-menu-close" class="mobile-menu-close"><i class="fa fa-times"></i></button>
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">Home</a></li>
+      <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link active">About</a></li>
+      <li class="mobile-nav-item"><a href="our-sports.html" class="mobile-nav-link">Our Sports</a></li>
+      <li class="mobile-nav-item"><a href="services.html" class="mobile-nav-link">Services</a></li>
+      <li class="mobile-nav-item"><a href="blog.html" class="mobile-nav-link">Blog</a></li>
+      <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-auth">
+      <a href="login.html" class="mobile-btn-login"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+      <a href="signup.html" class="mobile-btn-signup"><i class="fa-solid fa-user-plus"></i> Get Started</a>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero-banner">
+    <div class="page-hero-bg">
+      <img src="assets/images/about-hero-bg.webp" alt="Sports Arena Background">
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html">Home</a></li>
+        <li class="breadcrumb-separator">/</li>
+        <li>About</li>
+      </ul>
+      <span class="label-uppercase">Our Story</span>
+      <h1>Shaping Athletes.<br><span style="color:var(--primary-accent);">Inspiring Champions.</span></h1>
+    </div>
+  </section>
+
+  <!-- INTRO SECTION -->
+  <section class="section-padding" style="background: var(--deep-dark);">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="who-we-are-img-container">
+            <img src="assets/images/about-hero.webp" alt="Stackly Sports Coaching" loading="lazy">
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <span class="label-uppercase">Who We Are</span>
+          <h2 class="section-title">More Than a Platform.<br>A Movement.</h2>
+          <p class="section-desc">Founded in 2011, Stackly Sports has grown from a local football coaching initiative into a comprehensive multi-sport coaching platform serving 1,200+ athletes across India. We believe that world-class coaching shouldn't be exclusive — it should be accessible to every aspiring athlete.</p>
+          <p class="section-desc">Our platform connects athletes with certified elite coaches, provides science-backed training programs, and manages competitive tournaments — all under one roof.</p>
+          <div class="row g-3 mt-3">
+            <div class="col-6">
+              <div class="who-we-are-stat-card">
+                <div class="stat-number">1,200+</div>
+                <div class="stat-label">Active Athletes</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="who-we-are-stat-card">
+                <div class="stat-number">85+</div>
+                <div class="stat-label">Expert Coaches</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION / VALUES -->
+  <section class="mission-section section-padding">
+    <div class="container">
+      <div class="section-header text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">Our Mission</span>
+        <h2 class="section-title">What Drives Everything We Do</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+          <div class="mission-card">
+            <div class="mission-icon"><i class="fas fa-bullseye"></i></div>
+            <h4>Excellence First</h4>
+            <p>We set elite standards in every program, session, and interaction with athletes and coaches alike.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="mission-card">
+            <div class="mission-icon"><i class="fas fa-hand-holding-heart"></i></div>
+            <h4>Athlete-Centered</h4>
+            <p>Every decision is made with athlete growth, safety, and long-term development in mind.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="mission-card">
+            <div class="mission-icon"><i class="fas fa-flask"></i></div>
+            <h4>Science-Backed</h4>
+            <p>Our training programs are grounded in sports science, biomechanics, and performance data.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="mission-card">
+            <div class="mission-icon"><i class="fas fa-globe-asia"></i></div>
+            <h4>Inclusive Access</h4>
+            <p>Premium coaching shouldn't be a privilege. We provide equal access across all economic backgrounds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section-padding" style="background:var(--deep-dark);">
+    <div class="container">
+      <div class="section-header text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">Our Journey</span>
+        <h2 class="section-title">15 Years of Building<br>Sporting Excellence</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-content">
+            <span class="timeline-year">2011</span>
+            <h5>Founded in Mumbai</h5>
+            <p>Stackly Sports starts as a football coaching camp with 3 coaches and 40 athletes in Bandra, Mumbai.</p>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+        <div class="timeline-item" data-aos="fade-left">
+          <div class="timeline-content">
+            <span class="timeline-year">2014</span>
+            <h5>Multi-Sport Expansion</h5>
+            <p>Added basketball, athletics, and swimming programs. Coach network grows to 25 professionals.</p>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-content">
+            <span class="timeline-year">2017</span>
+            <h5>First National Tournament</h5>
+            <p>Organized the inaugural Stackly National Youth Sports Championship with 800+ participants from 12 states.</p>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+        <div class="timeline-item" data-aos="fade-left">
+          <div class="timeline-content">
+            <span class="timeline-year">2021</span>
+            <h5>Digital Platform Launch</h5>
+            <p>Launched online coaching, live sessions, and athlete management dashboard — reaching athletes nationwide.</p>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-content">
+            <span class="timeline-year">2026</span>
+            <h5>1,200+ Athletes & Counting</h5>
+            <p>Today we serve over 1,200 athletes, 85+ certified coaches, and 10+ sports disciplines nationwide.</p>
+          </div>
+          <div class="timeline-spacer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACHES TEAM -->
+  <section id="team" class="section-padding dark-section">
+    <div class="container">
+      <div class="section-header text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">Our Team</span>
+        <h2 class="section-title">The Expert Coaches<br>Behind Every Win</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="0">
+          <a href="coach-dashboard.html" class="team-member-card">
+            <div class="team-member-img"><img src="assets/images/sports-coach.webp" alt="Marcus Williams" loading="lazy"></div>
+            <h5>Marcus Williams</h5>
+            <span>Football</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="80">
+          <a href="coach-dashboard.html" class="team-member-card">
+            <div class="team-member-img"><img src="assets/images/football-coach.webp" alt="Sarah Chen" loading="lazy"></div>
+            <h5>Sarah Chen</h5>
+            <span>Athletics</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="160">
+          <a href="coach-dashboard.html" class="team-member-card">
+            <div class="team-member-img"><img src="assets/images/basketball-coach.webp" alt="James Okafor" loading="lazy"></div>
+            <h5>James Okafor</h5>
+            <span>Basketball</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="240">
+          <a href="coach-dashboard.html" class="team-member-card">
+            <div class="team-member-img"><img src="assets/images/coach-2.webp" alt="Priya Nair" loading="lazy"></div>
+            <h5>Priya Nair</h5>
+            <span>Swimming</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="320">
+          <a href="coach-dashboard.html" class="team-member-card">
+            <div class="team-member-img"><img src="assets/images/coach-3.webp" alt="Raj Patel" loading="lazy"></div>
+            <h5>Raj Patel</h5>
+            <span>Tennis</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="400">
+          <a href="coach-dashboard.html" class="team-member-card">
+            <div class="team-member-img"><img src="assets/images/coach-1.webp" alt="Ade Johnson" loading="lazy"></div>
+            <h5>Ade Johnson</h5>
+            <span>Strength</span>
+          </a>
+        </div>
+      </div>
+      <div class="text-center mt-5" data-aos="fade-up">
+        <a href="404.html" class="btn-stackly btn-stackly-outline">Join Our Coaching Staff <i class="fas fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="stackly-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+           <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+          <p class="footer-desc">A world-class sports coaching platform empowering athletes, coaches, and teams to achieve peak performance.</p>
+          <div class="footer-socials">
+            <a href="404.html" class="footer-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="our-sports.html">Our Sports</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Sports</p>
+          <ul class="footer-links">
+            <li><a href="404.html">Football</a></li>
+            <li><a href="404.html">Basketball</a></li>
+            <li><a href="404.html">Athletics</a></li>
+            <li><a href="404.html">Swimming</a></li>
+            <li><a href="404.html">Tennis</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <p class="footer-title">Contact Us</p>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>14 Champions Way, Sports City, Mumbai, India 400001</span></div>
+            <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><span>+91 98765 43210</span></div>
+            <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>hello@stacklysports.com</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <p class="mb-0">&copy; 2026 Stackly Sports Coaching Platform. All rights reserved.</p>
+        <div class="d-flex gap-4"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

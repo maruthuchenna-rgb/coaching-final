@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - Stackly Sports Coaching Platform</title>
+  <meta name="description" content="Read the latest sports coaching insights, athlete training tips, nutrition guides, and tournament news from Stackly Sports coaches and experts.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .blog-full-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      height: 100%;
+    }
+    .blog-full-card:hover {
+      border-color: rgba(255,184,0,0.2);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+    }
+    .blog-full-img { height: 220px; overflow: hidden; position: relative; }
+    .blog-full-img img { width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease; }
+    .blog-full-card:hover .blog-full-img img { transform: scale(1.05); }
+    .blog-category-tag {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--primary-gradient);
+      color: var(--deep-dark);
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+    .blog-full-body { padding: 26px; }
+    .blog-full-meta { display:flex;gap:16px;font-size:0.73rem;color:rgba(255,255,255,0.4);margin-bottom:12px;font-weight:600;flex-wrap:wrap; }
+    .blog-full-meta i { color: var(--primary-accent); }
+    .blog-full-title { font-size:1.1rem;color:var(--white);margin-bottom:10px;line-height:1.35; }
+    .blog-full-desc { font-size:0.86rem;color:rgba(255,255,255,0.5);margin-bottom:18px;line-height:1.65; }
+    .blog-read-link { font-size:0.76rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary-accent);display:inline-flex;align-items:center;gap:6px;transition:var(--transition-fast); }
+    .blog-read-link:hover { gap:10px;color:var(--bright-yellow); }
+    
+    /* Featured post */
+    .blog-featured-post {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 40px;
+      transition: var(--transition-smooth);
+    }
+    .blog-featured-post:hover { border-color: rgba(255,184,0,0.2); box-shadow: var(--shadow-card); }
+    .blog-featured-img { overflow:hidden;min-height:360px; }
+    .blog-featured-img img { width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease; }
+    .blog-featured-post:hover .blog-featured-img img { transform:scale(1.04); }
+    .blog-featured-body { padding:40px; display:flex;flex-direction:column;justify-content:center; }
+    .blog-featured-tag { display:inline-block;background:var(--primary-gradient);color:var(--deep-dark);font-size:0.64rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;padding:5px 14px;border-radius:50px;margin-bottom:18px; }
+    .blog-featured-title { font-size:1.5rem;color:var(--white);margin-bottom:14px;line-height:1.25; }
+    .blog-featured-desc { font-size:0.9rem;color:rgba(255,255,255,0.55);margin-bottom:22px;line-height:1.7; }
+    @media (max-width:767px) {
+      .blog-featured-post { grid-template-columns: 1fr; }
+      .blog-featured-img { min-height:240px; }
+      .blog-featured-body { padding:26px; }
+    }
+
+    /* Category filter */
+    .blog-filter-tabs { display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px; }
+    .blog-filter-btn {
+      padding:8px 20px;
+      font-size:0.76rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:0.1em;
+      border:1.5px solid var(--border-color);
+      border-radius:50px;
+      background:transparent;
+      color:rgba(255,255,255,0.5);
+      cursor:pointer;
+      transition:var(--transition-smooth);
+    }
+    .blog-filter-btn:hover, .blog-filter-btn.active {
+      background:var(--primary-gradient);
+      border-color:transparent;
+      color:var(--deep-dark);
+    }
+
+    /* Sidebar */
+    .sidebar-widget {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+    .sidebar-title { font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.18em;color:var(--primary-accent);margin-bottom:20px; }
+    .sidebar-tag-cloud { display:flex;flex-wrap:wrap;gap:8px; }
+    .sidebar-tag {
+      background: rgba(255,184,0,0.06);
+      border: 1px solid rgba(255,184,0,0.12);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .sidebar-tag:hover { background: var(--primary-gradient); color: var(--deep-dark); border-color:transparent; }
+    .recent-post { display:flex;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border-color); }
+    .recent-post:last-child { border:0;margin:0;padding:0; }
+    .recent-post-img { width:64px;height:60px;border-radius:8px;overflow:hidden;flex-shrink:0; }
+    .recent-post-img img { width:100%;height:100%;object-fit:cover; }
+    .recent-post-title { font-size:0.82rem;color:var(--white);font-weight:600;margin-bottom:4px;line-height:1.3; }
+    .recent-post-date { font-size:0.7rem;color:rgba(255,255,255,0.35);font-weight:600; }
+  </style>
+</head>
+<body class="dark-theme">
+
+  <div id="preloader" class="preloader">
+    <div class="brand-logo"><img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;"></div>
+    <div class="preloader-spinner"></div>
+  </div>
+  <div id="transition-wipe" class="page-transition-wipe"></div>
+
+  <!-- HEADER -->
+  <header class="stackly-header">
+    <div class="container nav-container">
+       <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+      <nav class="d-none d-lg-block">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="our-sports.html" class="nav-link">Our Sports</a></li>
+          <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-right">
+        <div class="header-actions d-none d-md-flex">
+          <a href="login.html" class="header-link-login">Login</a>
+          <a href="signup.html" class="btn-stackly btn-stackly-primary px-4 py-2">Get Started</a>
+        </div>
+        <button id="hamburger-btn" class="hamburger-btn d-lg-none"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <button id="mobile-menu-close" class="mobile-menu-close"><i class="fa fa-times"></i></button>
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">Home</a></li>
+      <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">About</a></li>
+      <li class="mobile-nav-item"><a href="our-sports.html" class="mobile-nav-link">Our Sports</a></li>
+      <li class="mobile-nav-item"><a href="services.html" class="mobile-nav-link">Services</a></li>
+      <li class="mobile-nav-item"><a href="blog.html" class="mobile-nav-link active">Blog</a></li>
+      <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-auth">
+      <a href="login.html" class="mobile-btn-login"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+      <a href="signup.html" class="mobile-btn-signup"><i class="fa-solid fa-user-plus"></i> Get Started</a>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero-banner">
+    <div class="page-hero-bg">
+      <img src="assets/images/blog-hero-bg.webp" alt="Track Training Coaching Background">
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html">Home</a></li>
+        <li class="breadcrumb-separator">/</li>
+        <li>Blog</li>
+      </ul>
+      <span class="label-uppercase">Coaching Insights</span>
+      <h1>Training Tips, News<br><span style="color:var(--primary-accent);">& Expert Advice.</span></h1>
+    </div>
+  </section>
+
+  <!-- BLOG CONTENT -->
+  <section class="section-padding" style="background:var(--deep-dark);">
+    <div class="container">
+      
+      <!-- Featured Post -->
+      <div class="blog-featured-post" data-aos="fade-up">
+        <div class="blog-featured-img">
+          <img src="assets/images/blog-post-1.webp" alt="Sports Nutrition for Elite Athletes" loading="lazy">
+        </div>
+        <div class="blog-featured-body">
+          <span class="blog-featured-tag">Nutrition</span>
+          <h2 class="blog-featured-title">The Science of Sports Nutrition for Elite Athletes</h2>
+          <p class="blog-featured-desc">Discover how to fuel your body for peak performance, optimize recovery, and sustain athletic longevity — all backed by cutting-edge sports science research and our coaching team's expertise.</p>
+          <div class="blog-full-meta">
+            <span><i class="fas fa-calendar me-1"></i>August 5, 2026</span>
+            <span><i class="fas fa-clock me-1"></i>5 min read</span>
+            <span><i class="fas fa-user me-1"></i>Coach Sarah Chen</span>
+          </div>
+          <a href="404.html" class="btn-stackly btn-stackly-primary">Read Article <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+      </div>
+
+      <div class="row g-5">
+        <!-- Blog Posts Grid -->
+        <div class="col-lg-8">
+          <div class="blog-filter-tabs" data-aos="fade-up">
+            <button class="blog-filter-btn active" data-filter="all">All</button>
+            <button class="blog-filter-btn" data-filter="training">Training</button>
+            <button class="blog-filter-btn" data-filter="nutrition">Nutrition</button>
+            <button class="blog-filter-btn" data-filter="tactics">Tactics</button>
+            <button class="blog-filter-btn" data-filter="news">News</button>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+              <article class="blog-full-card">
+                <div class="blog-full-img">
+                  <img src="assets/images/blog-post-2.webp" alt="Football Defensive Formations" loading="lazy">
+                  <span class="blog-category-tag">Tactics</span>
+                </div>
+                <div class="blog-full-body">
+                  <div class="blog-full-meta">
+                    <span><i class="fas fa-calendar me-1"></i>July 28, 2026</span>
+                    <span><i class="fas fa-clock me-1"></i>7 min</span>
+                  </div>
+                  <h4 class="blog-full-title">Breaking Down Modern Football Defensive Formations</h4>
+                  <p class="blog-full-desc">An in-depth analysis of the 4-3-3 vs 5-4-1 formations and when to deploy each for maximum defensive efficiency.</p>
+                  <a href="404.html" class="blog-read-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <article class="blog-full-card">
+                <div class="blog-full-img">
+                  <img src="assets/images/blog-post-3.webp" alt="Youth Training Program" loading="lazy">
+                  <span class="blog-category-tag">Training</span>
+                </div>
+                <div class="blog-full-body">
+                  <div class="blog-full-meta">
+                    <span><i class="fas fa-calendar me-1"></i>July 18, 2026</span>
+                    <span><i class="fas fa-clock me-1"></i>6 min</span>
+                  </div>
+                  <h4 class="blog-full-title">Building an Effective Youth Athlete Training Program</h4>
+                  <p class="blog-full-desc">Key principles for designing age-appropriate training programs that develop skills, confidence, and love for sport.</p>
+                  <a href="404.html" class="blog-read-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+              <article class="blog-full-card">
+                <div class="blog-full-img">
+                  <img src="assets/images/gym-training.webp" alt="Strength Training Guide" loading="lazy">
+                  <span class="blog-category-tag">Training</span>
+                </div>
+                <div class="blog-full-body">
+                  <div class="blog-full-meta">
+                    <span><i class="fas fa-calendar me-1"></i>July 8, 2026</span>
+                    <span><i class="fas fa-clock me-1"></i>8 min</span>
+                  </div>
+                  <h4 class="blog-full-title">Sport-Specific Strength Training: A Complete Guide</h4>
+                  <p class="blog-full-desc">How to build functional strength that translates directly into improved athletic performance on the field or court.</p>
+                  <a href="404.html" class="blog-read-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+              <article class="blog-full-card">
+                <div class="blog-full-img">
+                  <img src="assets/images/running-athlete.webp" alt="Sprint Training" loading="lazy">
+                  <span class="blog-category-tag">Athletics</span>
+                </div>
+                <div class="blog-full-body">
+                  <div class="blog-full-meta">
+                    <span><i class="fas fa-calendar me-1"></i>June 25, 2026</span>
+                    <span><i class="fas fa-clock me-1"></i>5 min</span>
+                  </div>
+                  <h4 class="blog-full-title">Sprint Mechanics: How to Shave Seconds Off Your Time</h4>
+                  <p class="blog-full-desc">Expert tips on running form, start mechanics, and acceleration patterns that top sprinters use to gain competitive edge.</p>
+                  <a href="404.html" class="blog-read-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+              <article class="blog-full-card">
+                <div class="blog-full-img">
+                  <img src="assets/images/swimming-athlete.webp" alt="Swimming Technique" loading="lazy">
+                  <span class="blog-category-tag">Swimming</span>
+                </div>
+                <div class="blog-full-body">
+                  <div class="blog-full-meta">
+                    <span><i class="fas fa-calendar me-1"></i>June 15, 2026</span>
+                    <span><i class="fas fa-clock me-1"></i>6 min</span>
+                  </div>
+                  <h4 class="blog-full-title">Mastering the Butterfly Stroke: Technique & Breathing</h4>
+                  <p class="blog-full-desc">A step-by-step guide to perfecting butterfly technique, timing your breath, and building the endurance to race it competitively.</p>
+                  <a href="404.html" class="blog-read-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
+              <article class="blog-full-card">
+                <div class="blog-full-img">
+                  <img src="assets/images/tennis-player.webp" alt="Tennis Mental Game" loading="lazy">
+                  <span class="blog-category-tag">Mental Game</span>
+                </div>
+                <div class="blog-full-body">
+                  <div class="blog-full-meta">
+                    <span><i class="fas fa-calendar me-1"></i>June 5, 2026</span>
+                    <span><i class="fas fa-clock me-1"></i>7 min</span>
+                  </div>
+                  <h4 class="blog-full-title">The Mental Game: How Champions Think Under Pressure</h4>
+                  <p class="blog-full-desc">Sports psychology strategies used by elite athletes to stay focused, manage nerves, and perform at their best when it counts.</p>
+                  <a href="404.html" class="blog-read-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4" data-aos="fade-left">
+          
+          <div class="sidebar-widget">
+            <p class="sidebar-title">Recent Posts</p>
+            <div class="recent-post">
+              <div class="recent-post-img"><img src="assets/images/blog-post-1.webp" alt="Nutrition" loading="lazy"></div>
+              <div><div class="recent-post-title">The Science of Sports Nutrition for Elite Athletes</div><div class="recent-post-date">August 5, 2026</div></div>
+            </div>
+            <div class="recent-post">
+              <div class="recent-post-img"><img src="assets/images/blog-post-2.webp" alt="Tactics" loading="lazy"></div>
+              <div><div class="recent-post-title">Breaking Down Football Defensive Formations</div><div class="recent-post-date">July 28, 2026</div></div>
+            </div>
+            <div class="recent-post">
+              <div class="recent-post-img"><img src="assets/images/blog-post-3.webp" alt="Youth Training" loading="lazy"></div>
+              <div><div class="recent-post-title">Building an Effective Youth Training Program</div><div class="recent-post-date">July 18, 2026</div></div>
+            </div>
+          </div>
+
+          <div class="sidebar-widget">
+            <p class="sidebar-title">Topics</p>
+            <div class="sidebar-tag-cloud">
+              <a href="404.html" class="sidebar-tag">Training</a>
+              <a href="404.html" class="sidebar-tag">Nutrition</a>
+              <a href="404.html" class="sidebar-tag">Football</a>
+              <a href="404.html" class="sidebar-tag">Basketball</a>
+              <a href="404.html" class="sidebar-tag">Athletics</a>
+              <a href="404.html" class="sidebar-tag">Swimming</a>
+              <a href="404.html" class="sidebar-tag">Tennis</a>
+              <a href="404.html" class="sidebar-tag">Mental Game</a>
+              <a href="404.html" class="sidebar-tag">Youth Sports</a>
+              <a href="404.html" class="sidebar-tag">Strength</a>
+              <a href="404.html" class="sidebar-tag">Tactics</a>
+              <a href="404.html" class="sidebar-tag">Recovery</a>
+            </div>
+          </div>
+
+          <div class="sidebar-widget" style="background:linear-gradient(135deg,rgba(255,184,0,0.1),rgba(255,107,0,0.06));border-color:rgba(255,184,0,0.2);">
+            <p class="sidebar-title">Newsletter</p>
+            <p style="font-size:0.87rem;color:rgba(255,255,255,0.55);margin-bottom:16px;">Get weekly coaching tips and training insights delivered to your inbox.</p>
+            <form id="newsletter-form" novalidate>
+              <input type="email" id="newsletter-email" placeholder="Your email address" class="form-control mb-3" style="background:var(--secondary-dark);border:1px solid var(--border-color);color:var(--white);border-radius:var(--border-radius-sm);" required>
+              <button type="submit" class="btn-stackly btn-stackly-primary w-100" style="border:none;">Subscribe Free</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="stackly-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+           <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+          <p class="footer-desc">A world-class sports coaching platform empowering athletes, coaches, and teams to achieve peak performance.</p>
+          <div class="footer-socials">
+            <a href="404.html" class="footer-social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="footer-social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-icon"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="our-sports.html">Our Sports</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Sports</p>
+          <ul class="footer-links">
+            <li><a href="404.html">Football</a></li>
+            <li><a href="404.html">Basketball</a></li>
+            <li><a href="404.html">Athletics</a></li>
+            <li><a href="404.html">Swimming</a></li>
+            <li><a href="404.html">Tennis</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <p class="footer-title">Contact Us</p>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>14 Champions Way, Sports City, Mumbai, India 400001</span></div>
+            <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><span>+91 98765 43210</span></div>
+            <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>hello@stacklysports.com</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <p class="mb-0">&copy; 2026 Stackly Sports Coaching Platform. All rights reserved.</p>
+        <div class="d-flex gap-4"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

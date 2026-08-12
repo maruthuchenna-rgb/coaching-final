@@ -1,0 +1,301 @@
+/* --- LOGIN & SIGNUP PREMIUM STYLING --- */
+
+.auth-page-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: var(--deep-dark);
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+/* Background Visual Ornaments */
+.auth-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(rgba(21, 19, 33, 0.85), rgba(21, 19, 33, 0.95)), url('../assets/images/hero-bg.webp');
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+.auth-bg-glow {
+  position: absolute;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, rgba(255, 184, 0, 0.08) 0%, rgba(255, 184, 0, 0) 70%);
+  top: -10vw;
+  right: -10vw;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Glassmorphism Auth Card */
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(36, 33, 51, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: var(--border-radius-lg);
+  padding: 40px;
+  position: relative;
+  z-index: 10;
+  color: var(--white);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  margin-bottom: 15px;
+}
+.auth-logo span {
+  color: var(--primary-accent);
+}
+.auth-logo img {
+  height: 32px;
+  width: auto;
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.auth-subtitle {
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+/* Role Selection Grid */
+.role-selection-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted-text);
+  margin-bottom: 12px;
+}
+
+.role-selection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.role-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+.role-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+.role-card.selected {
+  background: rgba(255, 184, 0, 0.08);
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 20px rgba(255, 184, 0, 0.15);
+}
+
+.role-card-icon {
+  font-size: 1.5rem;
+  color: var(--muted-text);
+  margin-bottom: 10px;
+  transition: var(--transition-fast);
+}
+.role-card.selected .role-card-icon {
+  color: var(--primary-accent);
+  transform: scale(1.1);
+}
+
+.role-card-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--white);
+}
+
+.role-check-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  background: var(--primary-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--deep-dark);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: var(--transition-smooth);
+}
+.role-card.selected .role-check-indicator {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Premium Form Fields */
+.form-group-custom {
+  margin-bottom: 20px;
+  position: relative;
+}
+.form-label-custom {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-text);
+  margin-bottom: 8px;
+}
+.form-input-wrapper {
+  position: relative;
+}
+.form-input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-text);
+  font-size: 0.875rem;
+}
+.form-input-custom {
+  width: 100%;
+  background: rgba(21, 19, 33, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-sm);
+  padding: 12px 16px 12px 42px;
+  color: var(--white);
+  font-size: 0.875rem;
+  font-family: var(--font-primary);
+  transition: var(--transition-fast);
+}
+.form-input-custom:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  background: rgba(21, 19, 33, 0.75);
+  box-shadow: 0 0 10px rgba(255, 184, 0, 0.1);
+}
+
+/* Extra Form Actions */
+.form-extra-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-bottom: 25px;
+  color: var(--muted-text);
+}
+.checkbox-custom-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.checkbox-custom {
+  accent-color: var(--primary-accent);
+}
+.forgot-password-link {
+  color: var(--primary-accent);
+  font-weight: 600;
+}
+.forgot-password-link:hover {
+  text-decoration: underline;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 0.875rem;
+  margin-bottom: 20px;
+}
+
+.auth-footer-text {
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--muted-text);
+  margin-top: 20px;
+}
+.auth-footer-text a {
+  color: var(--primary-accent);
+  font-weight: 700;
+}
+.auth-footer-text a:hover {
+  text-decoration: underline;
+}
+
+.social-login-separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 25px 0;
+  font-size: 0.75rem;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.social-login-separator::before, .social-login-separator::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.social-login-separator:not(:empty)::before {
+  margin-right: 15px;
+}
+.social-login-separator:not(:empty)::after {
+  margin-left: 15px;
+}
+
+.social-login-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.social-login-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border-radius: var(--border-radius-sm);
+  padding: 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition-fast);
+}
+.social-login-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}

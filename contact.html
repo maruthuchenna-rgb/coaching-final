@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Stackly Sports Coaching Platform</title>
+  <meta name="description" content="Get in touch with Stackly Sports. Inquire about coaching programs, tournament registration, partnership opportunities, or general questions.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Contact Info Card */
+    .contact-info-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      padding: 30px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      transition: var(--transition-smooth);
+    }
+    .contact-info-card:hover {
+      border-color: rgba(255,184,0,0.25);
+      transform: translateX(6px);
+    }
+    .contact-info-icon {
+      width: 56px; height: 56px;
+      background: rgba(255,184,0,0.1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-accent);
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .contact-info-body h5 { color: var(--white); font-size: 1rem; margin-bottom: 6px; }
+    .contact-info-body p { color: rgba(255,255,255,0.55); font-size: 0.87rem; margin: 0; line-height: 1.6; }
+    .contact-info-body a { color: var(--primary-accent); }
+    .contact-info-body a:hover { color: var(--bright-yellow); }
+
+    /* Contact Form */
+    .contact-form-wrapper {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      padding: 44px 40px;
+    }
+    .form-label-custom {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+    }
+    .form-control-custom {
+      background: var(--secondary-dark);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      color: var(--white);
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      font-family: var(--font-primary);
+      transition: var(--transition-fast);
+      width: 100%;
+    }
+    .form-control-custom::placeholder { color: rgba(255,255,255,0.3); }
+    .form-control-custom:focus {
+      outline: none;
+      border-color: var(--primary-accent);
+      background: rgba(255,184,0,0.04);
+      box-shadow: 0 0 0 3px rgba(255,184,0,0.1);
+    }
+    select.form-control-custom option { background: var(--secondary-dark); }
+    textarea.form-control-custom { resize: vertical; min-height: 130px; }
+
+    /* Map placeholder */
+    .map-container {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      height: 400px;
+      position: relative;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(1) invert(0.9) contrast(1.2);
+    }
+
+    /* FAQ Section */
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+    .faq-item:hover { border-color: rgba(255,184,0,0.15); }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      cursor: pointer;
+      background: var(--card-dark);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 700;
+      gap: 16px;
+      border: none;
+      width: 100%;
+      text-align: left;
+      transition: var(--transition-fast);
+    }
+    .faq-question:hover { background: rgba(255,184,0,0.04); }
+    .faq-question .faq-icon { color: var(--primary-accent); font-size: 0.9rem; transition: var(--transition-fast); flex-shrink: 0; }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      padding: 0 24px;
+      max-height: 0;
+      overflow: hidden;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      background: var(--card-dark);
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      padding: 0 24px 20px;
+    }
+  </style>
+</head>
+<body class="dark-theme">
+
+  <div id="preloader" class="preloader">
+    <div class="brand-logo"><img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;"></div>
+    <div class="preloader-spinner"></div>
+  </div>
+  <div id="transition-wipe" class="page-transition-wipe"></div>
+
+  <!-- HEADER -->
+  <header class="stackly-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+      <nav class="d-none d-lg-block">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="our-sports.html" class="nav-link">Our Sports</a></li>
+          <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-right">
+        <div class="header-actions d-none d-md-flex">
+          <a href="login.html" class="header-link-login">Login</a>
+          <a href="signup.html" class="btn-stackly btn-stackly-primary px-4 py-2">Get Started</a>
+        </div>
+        <button id="hamburger-btn" class="hamburger-btn d-lg-none"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <button id="mobile-menu-close" class="mobile-menu-close"><i class="fa fa-times"></i></button>
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">Home</a></li>
+      <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">About</a></li>
+      <li class="mobile-nav-item"><a href="our-sports.html" class="mobile-nav-link">Our Sports</a></li>
+      <li class="mobile-nav-item"><a href="services.html" class="mobile-nav-link">Services</a></li>
+      <li class="mobile-nav-item"><a href="blog.html" class="mobile-nav-link">Blog</a></li>
+      <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link active">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-auth">
+      <a href="login.html" class="mobile-btn-login"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+      <a href="signup.html" class="mobile-btn-signup"><i class="fa-solid fa-user-plus"></i> Get Started</a>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero-banner">
+    <div class="page-hero-bg">
+      <img src="assets/images/contact-hero-bg.webp" alt="Track Athlete Performance Background">
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html">Home</a></li>
+        <li class="breadcrumb-separator">/</li>
+        <li>Contact</li>
+      </ul>
+      <span class="label-uppercase">Get in Touch</span>
+      <h1>Ready to Start<br><span style="color:var(--primary-accent);">Your Journey?</span></h1>
+    </div>
+  </section>
+
+  <!-- CONTACT MAIN -->
+  <section class="section-padding" style="background:var(--deep-dark);">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- Contact Info -->
+        <div class="col-lg-4" data-aos="fade-right">
+          <span class="label-uppercase">Contact Information</span>
+          <h3 class="section-title mb-4" style="font-size:1.8rem;">We're Here<br>to Help</h3>
+          <p class="section-desc" style="margin-bottom:32px;">Whether you want to enroll in a program, learn about coaching opportunities, or discuss a partnership — we'd love to hear from you.</p>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-info-body">
+              <h5>Our Location</h5>
+              <p>14 Champions Way, Sports City,<br>Bandra West, Mumbai, India 400050</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-info-body">
+              <h5>Phone</h5>
+              <p><a href="tel:+919876543210">+91 98765 43210</a><br><a href="tel:+912226491234">+91 22 2649 1234</a> (Office)</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-info-body">
+              <h5>Email</h5>
+              <p><a href="mailto:hello@stacklysports.com">hello@stacklysports.com</a><br><a href="mailto:coaching@stacklysports.com">coaching@stacklysports.com</a></p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+            <div class="contact-info-body">
+              <h5>Training Hours</h5>
+              <p>Mon – Fri: 6:00 AM – 9:00 PM<br>Sat – Sun: 7:00 AM – 7:00 PM</p>
+            </div>
+          </div>
+
+          <!-- Socials -->
+          <div class="footer-socials mt-3">
+            <a href="404.html" class="footer-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-8" data-aos="fade-left">
+          <div class="contact-form-wrapper">
+            <span class="label-uppercase">Send a Message</span>
+            <h3 class="section-title mb-4" style="font-size:1.8rem;">Let's Talk About<br>Your Athlete Journey</h3>
+
+            <form id="contact-form" novalidate>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label class="form-label-custom" for="contact-name">Full Name *</label>
+                  <input type="text" id="contact-name" class="form-control-custom" placeholder="Your full name" pattern="[A-Za-z\s]*" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-custom" for="contact-email">Email Address *</label>
+                  <input type="email" id="contact-email" class="form-control-custom" placeholder="your@email.com" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-custom" for="contact-phone">Phone Number</label>
+                  <input type="tel" id="contact-phone" class="form-control-custom" placeholder="e.g. 9876543210" pattern="[0-9]*" inputmode="numeric">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-custom" for="contact-sport">Sport of Interest</label>
+                  <select id="contact-sport" class="form-control-custom">
+                    <option value="">— Select a Sport —</option>
+                    <option>Football</option>
+                    <option>Basketball</option>
+                    <option>Athletics / Track & Field</option>
+                    <option>Swimming</option>
+                    <option>Tennis</option>
+                    <option>Strength & Conditioning</option>
+                    <option>Multiple Sports</option>
+                    <option>Other / Partnership</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-custom" for="contact-inquiry">Inquiry Type</label>
+                  <select id="contact-inquiry" class="form-control-custom">
+                    <option value="">— Select Inquiry Type —</option>
+                    <option>Enroll in a Coaching Program</option>
+                    <option>Tournament Registration</option>
+                    <option>Become a Coach</option>
+                    <option>Partnership / Sponsorship</option>
+                    <option>General Question</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-custom" for="contact-message">Message *</label>
+                  <textarea id="contact-message" class="form-control-custom" placeholder="Tell us about your goals, current skill level, and how we can help..." required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-stackly btn-stackly-primary btn-hero-primary w-100">
+                    <i class="fas fa-paper-plane me-2"></i>
+                    Send Message
+                  </button>
+                  <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);text-align:center;margin-top:14px;">We typically respond within 24 hours on business days.</p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP SECTION -->
+  <section style="background:var(--primary-dark);padding:60px 0;">
+    <div class="container">
+      <div class="map-container" data-aos="fade-up">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.47282688755!2d72.82583807584144!3d19.042973952971206!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9413caefccb%3A0x600f72295055b4ba!2sBandra%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Stackly Sports HQ Location Map"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section-padding" style="background:var(--deep-dark);">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="text-center mb-5" data-aos="fade-up">
+            <span class="label-uppercase">FAQ</span>
+            <h2 class="section-title">Frequently Asked<br>Questions</h2>
+          </div>
+
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="0">
+            <button class="faq-question">How do I enroll in a coaching program?<i class="fas fa-plus faq-icon"></i></button>
+            <div class="faq-answer">You can enroll directly through the "Get Started" button on our website, or fill out the contact form above with your sport of interest. Our team will reach out within 24 hours to discuss available programs and scheduling options.</div>
+          </div>
+
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+            <button class="faq-question">What age groups do you coach?<i class="fas fa-plus faq-icon"></i></button>
+            <div class="faq-answer">We offer programs for all age groups — from Youth Development (ages 6–16) to Adult Performance and Senior programs. Each age group has age-appropriate training methodologies designed by certified coaches.</div>
+          </div>
+
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+            <button class="faq-question">Do you offer online coaching sessions?<i class="fas fa-plus faq-icon"></i></button>
+            <div class="faq-answer">Yes! We offer both in-person training at our Mumbai facility and online coaching sessions via video call. Online programs include training plans, video reviews, and weekly 1-on-1 sessions with your assigned coach.</div>
+          </div>
+
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+            <button class="faq-question">How do I register a team for a tournament?<i class="fas fa-plus faq-icon"></i></button>
+            <div class="faq-answer">Team registration can be done through our platform after creating a team account. Simply fill out the contact form with "Tournament Registration" selected and our events team will guide you through the full registration process.</div>
+          </div>
+
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+            <button class="faq-question">Are your coaches certified?<i class="fas fa-plus faq-icon"></i></button>
+            <div class="faq-answer">Absolutely. All Stackly coaches hold recognized national or international certifications in their sport discipline, with a minimum of 5 years coaching experience. Many have coached at state, national, or international competition level.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="stackly-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+            <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+          <p class="footer-desc">A world-class sports coaching platform empowering athletes, coaches, and teams to achieve peak performance.</p>
+          <div class="footer-socials">
+            <a href="404.html" class="footer-social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="footer-social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-icon"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="our-sports.html">Our Sports</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Sports</p>
+          <ul class="footer-links">
+            <li><a href="404.html">Football</a></li>
+            <li><a href="404.html">Basketball</a></li>
+            <li><a href="404.html">Athletics</a></li>
+            <li><a href="404.html">Swimming</a></li>
+            <li><a href="404.html">Tennis</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <p class="footer-title">Contact Us</p>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>14 Champions Way, Sports City, Mumbai, India 400001</span></div>
+            <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><span>+91 98765 43210</span></div>
+            <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>hello@stacklysports.com</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <p class="mb-0">&copy; 2026 Stackly Sports Coaching Platform. All rights reserved.</p>
+        <div class="d-flex gap-4"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

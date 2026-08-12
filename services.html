@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - Stackly Sports Coaching Platform</title>
+  <meta name="description" content="Explore Stackly Sports' comprehensive coaching services including personal 1-on-1 coaching, tactical video analysis, strength conditioning, team training, performance tracking, and tournament preparation.">
+  
+  <!-- CSS CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    /* Service Filter Tabs */
+    .service-filter-tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 45px;
+    }
+    .service-filter-btn {
+      padding: 11px 24px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 1.5px solid var(--border-color);
+      border-radius: 50px;
+      background: var(--card-dark);
+      color: rgba(255,255,255,0.65);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .service-filter-btn:hover, .service-filter-btn.active {
+      background: var(--primary-gradient);
+      border-color: transparent;
+      color: var(--deep-dark);
+      box-shadow: 0 8px 24px rgba(255,184,0,0.25);
+    }
+
+    /* Service Cards */
+    .service-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      border-color: rgba(255,184,0,0.3);
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-card);
+    }
+    .service-card-img-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+    .service-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-card:hover .service-card-img-wrap img {
+      transform: scale(1.08);
+    }
+    .service-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(14, 13, 24, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      color: var(--primary-accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 50px;
+      z-index: 2;
+    }
+    .service-icon-floating {
+      position: absolute;
+      bottom: -22px;
+      left: 24px;
+      width: 52px;
+      height: 52px;
+      background: var(--primary-gradient);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep-dark);
+      font-size: 1.3rem;
+      box-shadow: 0 8px 20px rgba(255,184,0,0.3);
+      z-index: 2;
+    }
+
+    .service-card-body {
+      padding: 34px 26px 26px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card-title {
+      color: var(--white);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .service-card-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .service-features-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+    }
+    .service-features-list li {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .service-features-list li i {
+      color: var(--primary-accent);
+      font-size: 0.8rem;
+    }
+
+    .service-card-footer {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .service-meta-info {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .service-meta-info strong {
+      color: var(--white);
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    /* Process Workflow */
+    .process-step-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      padding: 32px 24px;
+      position: relative;
+      transition: var(--transition-smooth);
+      height: 100%;
+    }
+    .process-step-card:hover {
+      border-color: rgba(255,184,0,0.3);
+      transform: translateY(-5px);
+    }
+    .process-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: rgba(255,184,0,0.2);
+      line-height: 1;
+      margin-bottom: 16px;
+      transition: var(--transition-smooth);
+    }
+    .process-step-card:hover .process-number {
+      color: var(--primary-accent);
+    }
+
+    /* Pricing Section */
+    .pricing-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      padding: 40px 30px;
+      position: relative;
+      transition: var(--transition-smooth);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .pricing-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(255, 184, 0, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(255, 184, 0, 0.05);
+    }
+    .pricing-card.featured {
+      border-color: var(--primary-accent);
+      background: linear-gradient(180deg, rgba(255,184,0,0.06) 0%, var(--card-dark) 100%);
+      box-shadow: var(--shadow-glow);
+    }
+    .pricing-card.featured:hover {
+      border-color: var(--bright-yellow);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), var(--shadow-glow);
+    }
+    .pricing-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-gradient);
+      color: var(--deep-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 18px;
+      border-radius: 50px;
+    }
+    .pricing-price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--white);
+      margin: 20px 0 10px;
+    }
+    .pricing-price span {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 500;
+    }
+
+    /* Modal Dark Theme Overrides */
+    .modal-content.dark-modal {
+      background: var(--secondary-dark);
+      border: 1px solid var(--border-color);
+      color: var(--white);
+      border-radius: var(--border-radius-md);
+    }
+    .modal-content.dark-modal .btn-close {
+      filter: invert(1);
+    }
+    .modal-content.dark-modal .form-control, 
+    .modal-content.dark-modal .form-select {
+      background: var(--deep-dark);
+      border: 1px solid var(--border-color);
+      color: var(--white);
+    }
+    .modal-content.dark-modal .form-control:focus, 
+    .modal-content.dark-modal .form-select:focus {
+      border-color: var(--primary-accent);
+      box-shadow: 0 0 10px rgba(255,184,0,0.2);
+    }
+
+    /* FAQ Accordion Styling & Animations */
+    #servicesFaq .accordion-item {
+      background: rgba(255, 255, 255, 0.02) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--border-radius-sm) !important;
+      padding: 4px 8px;
+      transition: var(--transition-smooth);
+    }
+    #servicesFaq .accordion-item:hover {
+      background: rgba(255, 184, 0, 0.03) !important;
+      border-color: rgba(255, 184, 0, 0.2) !important;
+      transform: translateX(6px);
+    }
+    #servicesFaq .accordion-button {
+      transition: var(--transition-fast);
+      border: none !important;
+    }
+    #servicesFaq .accordion-button:not(.collapsed) {
+      color: var(--primary-accent) !important;
+      background-color: transparent !important;
+    }
+    #servicesFaq .accordion-button::after {
+      filter: invert(1);
+    }
+  </style>
+</head>
+<body class="dark-theme">
+
+  <!-- PAGE PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="brand-logo"><img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;"></div>
+    <div class="preloader-spinner"></div>
+  </div>
+
+  <!-- PAGE WIPER FOR TRANSITIONS -->
+  <div id="transition-wipe" class="page-transition-wipe"></div>
+
+  <!-- GLOBAL STICKY HEADER -->
+  <header class="stackly-header">
+    <div class="container nav-container">
+       <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+      
+      <nav class="d-none d-lg-block">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="our-sports.html" class="nav-link">Our Sports</a></li>
+          <li class="nav-item"><a href="services.html" class="nav-link active">Services</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-right">
+        <div class="header-actions d-none d-md-flex">
+          <a href="login.html" class="header-link-login">Login</a>
+          <a href="signup.html" class="btn-stackly btn-stackly-primary px-4 py-2">Get Started</a>
+        </div>
+        <button id="hamburger-btn" class="hamburger-btn d-lg-none" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION MENU OVERLAY -->
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <button id="mobile-menu-close" class="mobile-menu-close" aria-label="Close Menu"><i class="fa fa-times"></i></button>
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">Home</a></li>
+      <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">About</a></li>
+      <li class="mobile-nav-item"><a href="our-sports.html" class="mobile-nav-link">Our Sports</a></li>
+      <li class="mobile-nav-item"><a href="services.html" class="mobile-nav-link active">Services</a></li>
+      <li class="mobile-nav-item"><a href="blog.html" class="mobile-nav-link">Blog</a></li>
+      <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-auth">
+      <a href="login.html" class="mobile-btn-login"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+      <a href="signup.html" class="mobile-btn-signup"><i class="fa-solid fa-user-plus"></i> Get Started</a>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="page-hero-banner text-start">
+    <div class="page-hero-bg">
+      <img src="assets/images/services-hero-bg.webp" alt="Gym Performance Background">
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html">Home</a></li>
+        <li class="breadcrumb-separator">/</li>
+        <li>Services</li>
+      </ul>
+      <span class="label-uppercase">World-Class Athlete Development</span>
+      <h1 class="font-weight-800">Elite Coaching Services.<br><span style="color:var(--primary-accent);">Engineered For Victory.</span></h1>
+    </div>
+  </section>
+
+  <!-- SERVICES LISTING SECTION -->
+  <section class="section-padding" style="background: var(--deep-dark);">
+    <div class="container">
+      
+      <!-- Category Filter Tabs -->
+      <div class="service-filter-tabs" data-aos="fade-up">
+        <a href="404.html" class="service-filter-btn active" data-filter="all">All Services</a>
+        <a href="404.html" class="service-filter-btn" data-filter="individual">1-on-1 & Pro</a>
+        <a href="404.html" class="service-filter-btn" data-filter="team">Team & Tactics</a>
+        <a href="404.html" class="service-filter-btn" data-filter="analytics">Analytics & Performance</a>
+        <a href="404.html" class="service-filter-btn" data-filter="conditioning">Fitness & Recovery</a>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="row g-4" id="services-grid">
+        
+        <!-- Service 1 -->
+        <div class="col-lg-4 col-md-6 service-item" data-category="individual" data-aos="fade-up">
+          <div class="service-card">
+            <div class="service-card-img-wrap img-reveal-wrapper">
+              <div class="img-reveal-overlay"></div>
+              <img src="assets/images/coaching-session.webp" alt="Personal 1-on-1 Coaching">
+              <span class="service-badge">All Levels</span>
+              <div class="service-icon-floating">
+                <i class="fas fa-user-ninja"></i>
+              </div>
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Personal 1-on-1 Coaching</h3>
+              <p class="service-card-desc">Intensive private sessions tailored specifically to your sport, position, motor skill refinement, and personal athletic goals.</p>
+              <ul class="service-features-list">
+                <li><i class="fas fa-check-circle"></i> Custom Biomechanical Blueprint</li>
+                <li><i class="fas fa-check-circle"></i> Dedicated Master Coach</li>
+                <li><i class="fas fa-check-circle"></i> Real-time Motion Corrections</li>
+              </ul>
+              <div class="service-card-footer">
+                <div class="service-meta-info">
+                  Duration: <strong>60 Mins</strong>
+                </div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline py-2 px-3 fs-7" data-bs-toggle="modal" data-bs-target="#bookingModal" data-service="Personal 1-on-1 Coaching">Book Session</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="col-lg-4 col-md-6 service-item" data-category="team" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-card">
+            <div class="service-card-img-wrap img-reveal-wrapper">
+              <div class="img-reveal-overlay"></div>
+              <img src="assets/images/team-sport.webp" alt="Team & Roster Masterclass">
+              <span class="service-badge">Squads & Clubs</span>
+              <div class="service-icon-floating">
+                <i class="fas fa-users-gear"></i>
+              </div>
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Team & Roster Coaching</h3>
+              <p class="service-card-desc">Comprehensive tactical playbooks, court and field spacing, formation rotations, and synchronized match communication.</p>
+              <ul class="service-features-list">
+                <li><i class="fas fa-check-circle"></i> Tactical Set-piece Drills</li>
+                <li><i class="fas fa-check-circle"></i> Squad Synergy Enhancement</li>
+                <li><i class="fas fa-check-circle"></i> In-game Simulation Stress</li>
+              </ul>
+              <div class="service-card-footer">
+                <div class="service-meta-info">
+                  Group Size: <strong>Full Roster</strong>
+                </div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline py-2 px-3 fs-7" data-bs-toggle="modal" data-bs-target="#bookingModal" data-service="Team & Roster Coaching">Book Session</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="col-lg-4 col-md-6 service-item" data-category="analytics" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-card">
+            <div class="service-card-img-wrap img-reveal-wrapper">
+              <div class="img-reveal-overlay"></div>
+              <img src="assets/images/sports-arena.webp" alt="Tactical Video Breakdown">
+              <span class="service-badge">High Performance</span>
+              <div class="service-icon-floating">
+                <i class="fas fa-video"></i>
+              </div>
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Tactical & Video Analysis</h3>
+              <p class="service-card-desc">Multi-angle 4K HD video breakdown pinpointing position errors, court coverage flaws, and opponent tactical exploits.</p>
+              <ul class="service-features-list">
+                <li><i class="fas fa-check-circle"></i> Frame-by-frame Movement Review</li>
+                <li><i class="fas fa-check-circle"></i> Opponent Scouting Reports</li>
+                <li><i class="fas fa-check-circle"></i> Cloud Video Access Library</li>
+              </ul>
+              <div class="service-card-footer">
+                <div class="service-meta-info">
+                  Turnaround: <strong>24-48 Hours</strong>
+                </div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline py-2 px-3 fs-7" data-bs-toggle="modal" data-bs-target="#bookingModal" data-service="Tactical & Video Analysis">Request Audit</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="col-lg-4 col-md-6 service-item" data-category="conditioning" data-aos="fade-up">
+          <div class="service-card">
+            <div class="service-card-img-wrap img-reveal-wrapper">
+              <div class="img-reveal-overlay"></div>
+              <img src="assets/images/gym-training.webp" alt="Strength & Athletic Conditioning">
+              <span class="service-badge">All Sports</span>
+              <div class="service-icon-floating">
+                <i class="fas fa-dumbbell"></i>
+              </div>
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Strength & Conditioning</h3>
+              <p class="service-card-desc">Sport-specific physical training focusing on vertical jump optimization, lateral acceleration, core power, and joint safety.</p>
+              <ul class="service-features-list">
+                <li><i class="fas fa-check-circle"></i> Plyometric Power Modules</li>
+                <li><i class="fas fa-check-circle"></i> Injury Prevention Protocols</li>
+                <li><i class="fas fa-check-circle"></i> Aerobic & Anaerobic Stamina</li>
+              </ul>
+              <div class="service-card-footer">
+                <div class="service-meta-info">
+                  Intensity: <strong>High</strong>
+                </div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline py-2 px-3 fs-7" data-bs-toggle="modal" data-bs-target="#bookingModal" data-service="Strength & Conditioning">Book Session</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="col-lg-4 col-md-6 service-item" data-category="analytics" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-card">
+            <div class="service-card-img-wrap img-reveal-wrapper">
+              <div class="img-reveal-overlay"></div>
+              <img src="assets/images/running-athlete.webp" alt="Telemetry Performance Tracking">
+              <span class="service-badge">Next-Gen Tech</span>
+              <div class="service-icon-floating">
+                <i class="fas fa-microchip"></i>
+              </div>
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Telemetry Sensor Tracking</h3>
+              <p class="service-card-desc">Wearable sensor metrics monitoring sprint speeds, jump acceleration, heart rate recovery, and muscle fatigue thresholds.</p>
+              <ul class="service-features-list">
+                <li><i class="fas fa-check-circle"></i> Live Wearable Telemetry</li>
+                <li><i class="fas fa-check-circle"></i> Mobile App Dashboard</li>
+                <li><i class="fas fa-check-circle"></i> Weekly Growth Analytics</li>
+              </ul>
+              <div class="service-card-footer">
+                <div class="service-meta-info">
+                  Hardware: <strong>Sensor Kit Included</strong>
+                </div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline py-2 px-3 fs-7" data-bs-toggle="modal" data-bs-target="#bookingModal" data-service="Telemetry Sensor Tracking">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="col-lg-4 col-md-6 service-item" data-category="individual" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-card">
+            <div class="service-card-img-wrap img-reveal-wrapper">
+              <div class="img-reveal-overlay"></div>
+              <img src="assets/images/track-athlete.webp" alt="Tournament & Competition Prep">
+              <span class="service-badge">Tournament Focus</span>
+              <div class="service-icon-floating">
+                <i class="fas fa-trophy"></i>
+              </div>
+            </div>
+            <div class="service-card-body">
+              <h3 class="service-card-title">Tournament Preparation</h3>
+              <p class="service-card-desc">Pre-season and pre-match bootcamps designed to peak physical endurance, refine clutch focus, and master tournament rules.</p>
+              <ul class="service-features-list">
+                <li><i class="fas fa-check-circle"></i> Match Condition Simulations</li>
+                <li><i class="fas fa-check-circle"></i> Psychological Clutch Training</li>
+                <li><i class="fas fa-check-circle"></i> Tapering & Peaking Schedules</li>
+              </ul>
+              <div class="service-card-footer">
+                <div class="service-meta-info">
+                  Program: <strong>4-6 Weeks</strong>
+                </div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline py-2 px-3 fs-7" data-bs-toggle="modal" data-bs-target="#bookingModal" data-service="Tournament Preparation">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW PROCESS SECTION -->
+  <section class="section-padding dark-section" style="border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">How We Work</span>
+        <h2 class="section-title">Our Proven Methodology</h2>
+        <p class="section-desc max-w-600 mx-auto">From initial assessment to championship podiums, our structured path ensures continuous athletic progress.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up">
+          <div class="process-step-card">
+            <div class="process-number">01</div>
+            <h4 class="text-white fs-5 font-weight-800 mb-2">Athletic Assessment</h4>
+            <p class="text-muted fs-8 mb-0">Complete evaluation of strength baseline, biomechanics, movement bottlenecks, and performance targets.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="process-step-card">
+            <div class="process-number">02</div>
+            <h4 class="text-white fs-5 font-weight-800 mb-2">Custom Blueprint</h4>
+            <p class="text-muted fs-8 mb-0">Development of a specialized workout schedule, tactical training regimen, and sensor telemetry metrics.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="process-step-card">
+            <div class="process-number">03</div>
+            <h4 class="text-white fs-5 font-weight-800 mb-2">Intensive Execution</h4>
+            <p class="text-muted fs-8 mb-0">High-intensity 1-on-1 or squad coaching sessions with real-time video feedback and motion adjustments.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="process-step-card">
+            <div class="process-number">04</div>
+            <h4 class="text-white fs-5 font-weight-800 mb-2">Review & Elevate</h4>
+            <p class="text-muted fs-8 mb-0">Continuous telemetry monitoring, video reviews, and program recalibration to achieve peak competition readiness.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING TIERS SECTION -->
+  <section class="section-padding" style="background: var(--deep-dark); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">Transparent Investment</span>
+        <h2 class="section-title">Coaching & Training Packages</h2>
+        <p class="section-desc max-w-600 mx-auto">Flexible packages tailored for ambitious individual athletes, growing youth talents, and elite sports teams.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center stagger-grid">
+        <!-- Starter Plan -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="pricing-card">
+            <h4 class="text-white font-weight-800 fs-4 mb-2">Development</h4>
+            <p class="text-muted fs-8">Perfect for beginners and youth athletes refining fundamentals.</p>
+            <div class="pricing-price">$99 <span>/ month</span></div>
+            <ul class="service-features-list my-4">
+              <li><i class="fas fa-check-circle"></i> 4 Private 1-on-1 Sessions / mo</li>
+              <li><i class="fas fa-check-circle"></i> Basic Video Movement Audit</li>
+              <li><i class="fas fa-check-circle"></i> Standard Athletic Assessment</li>
+              <li class="text-muted opacity-50"><i class="fas fa-times-circle text-muted"></i> Sensor Telemetry Tracking</li>
+            </ul>
+            <div class="mt-auto">
+              <a href="404.html" class="btn-stackly btn-stackly-outline w-100">Get Started</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Plan -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="pricing-card featured">
+            <span class="pricing-badge">Most Popular</span>
+            <h4 class="text-white font-weight-800 fs-4 mb-2">Pro Performance</h4>
+            <p class="text-muted fs-8">For competitive athletes seeking rapid tactical and physical gains.</p>
+            <div class="pricing-price">$249 <span>/ month</span></div>
+            <ul class="service-features-list my-4">
+              <li><i class="fas fa-check-circle"></i> 10 Private Coaching Sessions / mo</li>
+              <li><i class="fas fa-check-circle"></i> Full 4K Video Analysis & Scout</li>
+              <li><i class="fas fa-check-circle"></i> Sensor Telemetry Dashboard</li>
+              <li><i class="fas fa-check-circle"></i> Custom Conditioning Plan</li>
+            </ul>
+            <div class="mt-auto">
+              <a href="404.html" class="btn-stackly btn-stackly-primary w-100">Join Pro Membership</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Plan -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="pricing-card">
+            <h4 class="text-white font-weight-800 fs-4 mb-2">Elite Roster</h4>
+            <p class="text-muted fs-8">Dedicated club and school team tactical coaching package.</p>
+            <div class="pricing-price">$599 <span>/ month</span></div>
+            <ul class="service-features-list my-4">
+              <li><i class="fas fa-check-circle"></i> Unlimited Roster Team Sessions</li>
+              <li><i class="fas fa-check-circle"></i> In-depth Match & Opponent Analytics</li>
+              <li><i class="fas fa-check-circle"></i> Tournament Simulation Drills</li>
+              <li><i class="fas fa-check-circle"></i> Dedicated Master Coach & Staff</li>
+            </ul>
+            <div class="mt-auto">
+              <a href="404.html" class="btn-stackly btn-stackly-outline w-100">Contact Sales</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHT SLOGAN SECTION -->
+  <section class="slogan-section py-5 text-white" style="background: var(--primary-dark); border-top: 1px solid rgba(255,255,255,0.05);">
+    <div class="container my-4 text-center">
+      <h2 class="font-weight-800 text-uppercase mb-5" style="font-size: clamp(2rem, 4.5vw, 4.5rem); line-height: 1.05;">
+        Train smarter.<br>Play stronger.<br><span style="color: var(--primary-accent);">Perform better.</span>
+      </h2>
+      
+      <!-- Stats Rows -->
+      <div class="row g-4 justify-content-center mb-5" style="max-width: 850px; margin: 0 auto;">
+        <div class="col-md-4">
+          <h3 class="font-weight-800 text-warning fs-1 counter-val" data-target="98" data-plus="true">98%</h3>
+          <p class="text-muted fs-8 text-uppercase font-weight-700">Athlete Satisfaction</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="font-weight-800 text-white fs-1 counter-val" data-target="12000" data-plus="true">12K+</h3>
+          <p class="text-muted fs-8 text-uppercase font-weight-700">Sessions Finished</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="font-weight-800 text-white fs-1 counter-val" data-target="45" data-plus="true">45+</h3>
+          <p class="text-muted fs-8 text-uppercase font-weight-700">Division Scholarships</p>
+        </div>
+      </div>
+
+      <a href="404.html" class="btn-stackly btn-stackly-primary px-5 py-3">GET STARTED TODAY</a>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section-padding" style="background: var(--deep-dark); border-top: 1px solid var(--border-color);">
+    <div class="container" style="max-width: 800px;">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">Got Questions?</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="accordion accordion-flush stagger-grid" id="servicesFaq">
+        <div class="accordion-item bg-transparent border-bottom border-secondary mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed bg-transparent text-white font-weight-700 fs-6 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              How do I book a private 1-on-1 coaching session?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#servicesFaq">
+            <div class="accordion-body text-muted fs-8">
+              You can click the "Book Session" button on any service card, select your preferred date and sport, or contact our coordination team directly through the Contact page. We match you with an expert certified coach based on your athletic goals.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item bg-transparent border-bottom border-secondary mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed bg-transparent text-white font-weight-700 fs-6 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              What sports disciplines are supported for technical coaching?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#servicesFaq">
+            <div class="accordion-body text-muted fs-8">
+              We offer specialized coaching across Football, Basketball, Athletics, Swimming, Tennis, Volleyball, Cricket, Badminton, Strength Conditioning, and Boxing.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item bg-transparent border-bottom border-secondary mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed bg-transparent text-white font-weight-700 fs-6 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              How does Tactical & Video Analysis work?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#servicesFaq">
+            <div class="accordion-body text-muted fs-8">
+              You upload or provide match recordings. Our senior tactical analysts break down movements frame-by-frame, highlight positioning errors, generate telemetry overlays, and deliver a detailed 10-page analytical report within 48 hours.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item bg-transparent border-bottom border-secondary">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed bg-transparent text-white font-weight-700 fs-6 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+              Can I reschedule or cancel a session?
+            </button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#servicesFaq">
+            <div class="accordion-body text-muted fs-8">
+              Yes! All registered members can reschedule or cancel sessions free of charge up to 24 hours prior to the scheduled start time via our athlete dashboard.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE INQUIRY / BOOKING MODAL -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content dark-modal p-3">
+        <div class="modal-header border-0">
+          <h5 class="modal-title font-weight-800" id="bookingModalLabel">Book Service Session</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="serviceBookingForm" onsubmit="event.preventDefault(); alert('Thank you! Your service inquiry has been received. Our coaching coordinator will contact you shortly.'); bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();">
+            <div class="mb-3">
+              <label class="form-label fs-8 text-muted">Selected Service</label>
+              <input type="text" class="form-control" id="modalServiceName" readonly value="Personal 1-on-1 Coaching">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fs-8 text-muted">Your Full Name</label>
+              <input type="text" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fs-8 text-muted">Email Address</label>
+              <input type="email" class="form-control" placeholder="john@example.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fs-8 text-muted">Preferred Sport / Discipline</label>
+              <select class="form-select" required>
+                <option value="">Select Sport...</option>
+                <option>Football</option>
+                <option>Basketball</option>
+                <option>Volleyball</option>
+                <option>Tennis</option>
+                <option>Athletics</option>
+                <option>Swimming</option>
+                <option>Strength & Conditioning</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-stackly btn-stackly-primary w-100 py-3 mt-2">Confirm Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL FOOTER -->
+ <footer class="stackly-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+           <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+          <p class="footer-desc">A world-class sports coaching platform empowering athletes, coaches, and teams to achieve peak performance.</p>
+          <div class="footer-socials">
+            <a href="404.html" class="footer-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="our-sports.html">Our Sports</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Sports</p>
+          <ul class="footer-links">
+            <li><a href="404.html">Football</a></li>
+            <li><a href="404.html">Basketball</a></li>
+            <li><a href="404.html">Athletics</a></li>
+            <li><a href="404.html">Swimming</a></li>
+            <li><a href="404.html">Tennis</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <p class="footer-title">Contact Us</p>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>14 Champions Way, Sports City, Mumbai, India 400001</span></div>
+            <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><span>+91 98765 43210</span></div>
+            <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>hello@stacklysports.com</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <p class="mb-0">&copy; 2026 Stackly Sports Coaching Platform. All rights reserved.</p>
+        <div class="d-flex gap-4"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/scroll-trigger.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+
+  <!-- Page Filter & Modal Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Service Filtering
+      const filterBtns = document.querySelectorAll('.service-filter-btn');
+      const serviceItems = document.querySelectorAll('.service-item');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.getAttribute('data-filter');
+
+          serviceItems.forEach(item => {
+            const category = item.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              item.style.display = 'block';
+              item.style.opacity = '1';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+
+          // Refresh GSAP ScrollTrigger if active
+          if (window.ScrollTrigger) {
+            ScrollTrigger.refresh();
+          }
+        });
+      });
+
+      // Modal Dynamic Service Name Population
+      const bookingModal = document.getElementById('bookingModal');
+      if (bookingModal) {
+        bookingModal.addEventListener('show.bs.modal', (event) => {
+          const button = event.relatedTarget;
+          if (button) {
+            const serviceName = button.getAttribute('data-service');
+            const modalInput = document.getElementById('modalServiceName');
+            if (serviceName && modalInput) {
+              modalInput.value = serviceName;
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly Sports - Admin Dashboard</title>
+  
+  <!-- CSS CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .dashboard-tab-content {
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+
+
+  <!-- MOBILE NAVIGATION DRAWER BAR -->
+  <div class="dashboard-mobile-nav">
+    <div class="sidebar-brand-name"><a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a></div>
+    <button id="db-menu-toggle" class="db-menu-toggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+
+  <!-- DASHBOARD ROOT WRAPPER -->
+  <div class="dashboard-wrapper">
+    
+    <!-- SIDEBAR -->
+    <aside id="dashboard-sidebar" class="dashboard-sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="d-flex align-items-center gap-2">
+          
+          <span class="sidebar-brand-name"><a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a></span>
+        </a>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="sidebar-item"><a href="#dashboard" class="sidebar-link active" data-tab="tab-dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a></li>
+        <li class="sidebar-item"><a href="#athletes" class="sidebar-link" data-tab="tab-athletes"><i class="fa-solid fa-users"></i><span>Athletes</span></a></li>
+        <li class="sidebar-item"><a href="#coaches" class="sidebar-link" data-tab="tab-coaches"><i class="fa-solid fa-user-tie"></i><span>Coaches</span></a></li>
+        <li class="sidebar-item"><a href="#teams" class="sidebar-link" data-tab="tab-teams"><i class="fa-solid fa-people-group"></i><span>Teams</span></a></li>
+        <li class="sidebar-item"><a href="#settings" class="sidebar-link" data-tab="tab-settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card" style="flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px;">
+          <div class="d-flex align-items-center gap-3 w-100">
+            <img src="assets/images/athlete-01.webp" alt="User Avatar" class="sidebar-user-avatar">
+            <div class="sidebar-user-info" style="flex: 1; min-width: 0;">
+              <span class="sidebar-user-name" id="db-user-name" style="display:block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Admin Director</span>
+              <span class="sidebar-user-role">ADMINISTRATOR</span>
+            </div>
+            <a href="login.html" class="text-danger" title="Logout" onclick="localStorage.removeItem('userEmail'); localStorage.removeItem('userName'); localStorage.removeItem('userRole');"><i class="fa-solid fa-right-from-bracket"></i></a>
+          </div>
+          <div style="width: 100%; padding: 6px 0 0; border-top: 1px solid rgba(255,255,255,0.07);">
+            <span id="db-user-email" style="font-size: 0.72rem; color: rgba(255,255,255,0.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;">admin@stacklysports.com</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT CONTAINER -->
+    <main class="dashboard-content">
+      
+      <!-- Top nav actions bar -->
+      <div class="dashboard-top-nav">
+        <div class="dashboard-title-box text-start">
+          <h2 id="page-tab-title">Management Dashboard</h2>
+          <p id="page-tab-subtitle">System metrics, bookings overview, and league parameters.</p>
+        </div>
+        
+        <div class="dashboard-nav-actions">
+          <div class="db-search-bar d-none d-md-block">
+            <span class="db-search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input type="text" class="db-search-input" id="dashboardSearchInput" placeholder="Search athlete records...">
+          </div>
+          
+          <div id="notification-bell-box" class="notification-bell-box">
+            <div class="notification-bell"><i class="fa-solid fa-bell"></i></div>
+            <span class="notification-badge"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: DASHBOARD OVERVIEW -->
+      <div id="tab-dashboard" class="dashboard-tab-content active">
+        <!-- Stats Cards Top -->
+        <div class="stats-card-grid">
+          
+          <div class="stats-card text-start">
+            <div>
+              <h3 class="stats-card-val db-counter-val" data-target="320">0</h3>
+              <span class="stats-card-label">TOTAL ATHLETES</span>
+              <div class="stats-card-change up"><i class="fa-solid fa-caret-up"></i> +12% this month</div>
+            </div>
+            <div class="stats-card-icon-box"><i class="fa-solid fa-users"></i></div>
+          </div>
+
+          <div class="stats-card text-start">
+            <div>
+              <h3 class="stats-card-val db-counter-val" data-target="14">0</h3>
+              <span class="stats-card-label">ACTIVE COACHES</span>
+              <div class="stats-card-change text-muted">Stable roster</div>
+            </div>
+            <div class="stats-card-icon-box"><i class="fa-solid fa-user-tie"></i></div>
+          </div>
+
+          <div class="stats-card text-start">
+            <div>
+              <h3 class="stats-card-val db-counter-val" data-target="8">0</h3>
+              <span class="stats-card-label">ROSTER TEAMS</span>
+              <div class="stats-card-change up"><i class="fa-solid fa-caret-up"></i> +1 new team</div>
+            </div>
+            <div class="stats-card-icon-box"><i class="fa-solid fa-people-group"></i></div>
+          </div>
+
+          <div class="stats-card text-start">
+            <div>
+              <h3 class="stats-card-val db-counter-val" data-target="24">0</h3>
+              <span class="stats-card-label">UPCOMING MATCHES</span>
+              <div class="stats-card-change text-warning"><i class="fa-solid fa-circle-exclamation"></i> 4 live matches</div>
+            </div>
+            <div class="stats-card-icon-box"><i class="fa-solid fa-calendar-check"></i></div>
+          </div>
+
+          <div class="stats-card text-start">
+            <div>
+              <h3 class="stats-card-val" style="font-size: 1.75rem; font-weight: 800;">$<span class="db-counter-val" data-target="14200">0</span></h3>
+              <span class="stats-card-label">WEEKLY REVENUE</span>
+              <div class="stats-card-change up"><i class="fa-solid fa-caret-up"></i> +8.5% growth</div>
+            </div>
+            <div class="stats-card-icon-box"><i class="fa-solid fa-credit-card"></i></div>
+          </div>
+
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="row g-4 mb-4">
+          <div class="col-xl-8">
+            <div class="db-section-card h-100">
+              <div class="db-section-header">
+                <h3 class="db-section-title text-start">Athlete Growth</h3>
+                <span class="badge bg-warning text-dark font-weight-700">YEAR 2026</span>
+              </div>
+              <div style="position: relative; height: 300px;">
+                <canvas id="athleteGrowthChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="db-section-card h-100">
+              <div class="db-section-header">
+                <h3 class="db-section-title text-start">Weekly Revenue</h3>
+              </div>
+              <div style="position: relative; height: 300px;">
+                <canvas id="revenueChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tables Row -->
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="db-section-card h-100 text-start">
+              <div class="db-section-header">
+                <h3 class="db-section-title">Recent Registrations</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="db-table">
+                  <thead>
+                    <tr>
+                      <th>ATHLETE</th>
+                      <th>CLASS ROLE</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Alex Rivera</td><td>Professional Training</td><td><span class="db-badge db-badge-success">CONFIRMED</span></td></tr>
+                    <tr><td>Jordan Vance</td><td>Youth Development</td><td><span class="db-badge db-badge-warning">PENDING</span></td></tr>
+                    <tr><td>Sophia Miller</td><td>Beach Volleyball</td><td><span class="db-badge db-badge-success">CONFIRMED</span></td></tr>
+                    <tr><td>Derrick Cross</td><td>Strength Conditioning</td><td><span class="db-badge db-badge-danger">CANCELLED</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="db-section-card h-100 text-start">
+              <div class="db-section-header">
+                <h3 class="db-section-title">Platform Setup Checklist</h3>
+                <div class="progress" style="width: 150px; height: 16px; background: rgba(255,255,255,0.05); border-radius: 4px;">
+                  <div id="db-task-progress" class="progress-bar bg-warning text-dark font-weight-800" role="progressbar" style="width: 0%; font-size: 0.65rem;">0%</div>
+                </div>
+              </div>
+              <div class="d-flex flex-column gap-3 fs-8">
+                <label class="checkbox-custom-label py-2 px-3 rounded" style="background: rgba(255,255,255,0.02); display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" class="db-task-checkbox checkbox-custom" checked>
+                  <span>Upload division team logo assets (Cygnus, Spike, Centaurus)</span>
+                </label>
+                <label class="checkbox-custom-label py-2 px-3 rounded" style="background: rgba(255,255,255,0.02); display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" class="db-task-checkbox checkbox-custom" checked>
+                  <span>Confirm Coach Lambert roster details</span>
+                </label>
+                <label class="checkbox-custom-label py-2 px-3 rounded" style="background: rgba(255,255,255,0.02); display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" class="db-task-checkbox checkbox-custom">
+                  <span>Set up telemetry sensor interfaces for court 4</span>
+                </label>
+                <label class="checkbox-custom-label py-2 px-3 rounded" style="background: rgba(255,255,255,0.02); display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" class="db-task-checkbox checkbox-custom">
+                  <span>Release regional summer tournament brackets schedule</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ATHLETES MANAGEMENT -->
+      <div id="tab-athletes" class="dashboard-tab-content" style="display: none;">
+        <div class="db-section-card text-start">
+          <div class="db-section-header flex-wrap gap-3">
+            <div>
+              <h3 class="db-section-title">Athlete Directory & Telemetry</h3>
+              <p class="text-muted fs-8 mb-0">View registered athletes, jump metrics, and active membership plans.</p>
+            </div>
+            <a href="404.html" class="btn-stackly btn-stackly-primary px-4 py-2 fs-8" ><i class="fa-solid fa-plus me-2"></i>Add Athlete</a>
+          </div>
+
+          <div class="table-responsive mt-3">
+            <table class="db-table align-middle">
+              <thead>
+                <tr>
+                  <th>ATHLETE NAME</th>
+                  <th>SPORT</th>
+                  <th>PROGRAM</th>
+                  <th>TELEMETRY STATUS</th>
+                  <th>JOINED DATE</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="d-flex align-items-center gap-3">
+                    <img src="assets/images/athlete-01.webp" alt="Athlete" class="rounded-circle" style="width: 38px; height: 38px; object-fit: cover;">
+                    <div><strong>Emily Lambert</strong><br><span class="text-muted fs-8">emily@stackly.com</span></div>
+                  </td>
+                  <td>Volleyball</td>
+                  <td>Pro Performance</td>
+                  <td><span class="db-badge db-badge-success"><i class="fa-solid fa-signal me-1"></i>ONLINE</span></td>
+                  <td>12 Jan 2026</td>
+                  <td><button class="btn btn-sm btn-outline-warning me-1"><i class="fa-solid fa-eye"></i></button><button class="btn btn-sm btn-outline-light"><i class="fa-solid fa-pen"></i></button></td>
+                </tr>
+                <tr>
+                  <td class="d-flex align-items-center gap-3">
+                    <img src="assets/images/athlete-02.webp" alt="Athlete" class="rounded-circle" style="width: 38px; height: 38px; object-fit: cover;">
+                    <div><strong>Mariah Jackson</strong><br><span class="text-muted fs-8">mariah@stackly.com</span></div>
+                  </td>
+                  <td>Basketball</td>
+                  <td>Squad Roster</td>
+                  <td><span class="db-badge db-badge-success"><i class="fa-solid fa-signal me-1"></i>ONLINE</span></td>
+                  <td>04 Feb 2026</td>
+                  <td><button class="btn btn-sm btn-outline-warning me-1"><i class="fa-solid fa-eye"></i></button><button class="btn btn-sm btn-outline-light"><i class="fa-solid fa-pen"></i></button></td>
+                </tr>
+                <tr>
+                  <td class="d-flex align-items-center gap-3">
+                    <img src="assets/images/athlete-03.webp" alt="Athlete" class="rounded-circle" style="width: 38px; height: 38px; object-fit: cover;">
+                    <div><strong>Marsha Berry</strong><br><span class="text-muted fs-8">marsha@stackly.com</span></div>
+                  </td>
+                  <td>Track & Field</td>
+                  <td>Sprint Conditioning</td>
+                  <td><span class="db-badge db-badge-warning"><i class="fa-solid fa-clock me-1"></i>SYNCING</span></td>
+                  <td>18 Feb 2026</td>
+                  <td><button class="btn btn-sm btn-outline-warning me-1"><i class="fa-solid fa-eye"></i></button><button class="btn btn-sm btn-outline-light"><i class="fa-solid fa-pen"></i></button></td>
+                </tr>
+                <tr>
+                  <td class="d-flex align-items-center gap-3">
+                    <img src="assets/images/running-athlete.webp" alt="Athlete" class="rounded-circle" style="width: 38px; height: 38px; object-fit: cover;">
+                    <div><strong>David Miller</strong><br><span class="text-muted fs-8">david@stackly.com</span></div>
+                  </td>
+                  <td>Swimming</td>
+                  <td>Youth Foundation</td>
+                  <td><span class="db-badge db-badge-danger"><i class="fa-solid fa-circle-xmark me-1"></i>OFFLINE</span></td>
+                  <td>01 Mar 2026</td>
+                  <td><button class="btn btn-sm btn-outline-warning me-1"><i class="fa-solid fa-eye"></i></button><button class="btn btn-sm btn-outline-light"><i class="fa-solid fa-pen"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: COACHES MANAGEMENT -->
+      <div id="tab-coaches" class="dashboard-tab-content" style="display: none;">
+        <div class="db-section-card text-start">
+          <div class="db-section-header flex-wrap gap-3 mb-4">
+            <div>
+              <h3 class="db-section-title">Coaching Staff Directory</h3>
+              <p class="text-muted fs-8 mb-0">Certified coaching directors, specialty assignments, and session loads.</p>
+            </div>
+            <a href="404.html" class="btn-stackly btn-stackly-primary px-4 py-2 fs-8" ><i class="fa-solid fa-user-plus me-2"></i>Add New Coach</a>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6 col-xl-4">
+              <div class="p-4 rounded-4" style="background: var(--card-dark); border: 1px solid var(--border-color);">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <img src="assets/images/coach-1.webp" class="rounded-circle" style="width: 54px; height: 54px; object-fit: cover; border: 2px solid var(--primary-accent);" alt="Coach">
+                  <div>
+                    <h5 class="text-white font-weight-800 mb-1">Marcus Vance</h5>
+                    <span class="text-warning fs-8 font-weight-700">HEAD FOOTBALL COACH</span>
+                  </div>
+                </div>
+                <p class="text-muted fs-8 mb-3">Former UEFA Pro license trainer specializing in tactical pressing and player spatial awareness.</p>
+                <div class="d-flex justify-content-between text-muted fs-8 border-top pt-3 border-secondary">
+                  <span>Assigned: <strong>48 Athletes</strong></span>
+                  <span>Rating: <strong class="text-warning">4.9 ★</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <div class="p-4 rounded-4" style="background: var(--card-dark); border: 1px solid var(--border-color);">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <img src="assets/images/coach-2.webp" class="rounded-circle" style="width: 54px; height: 54px; object-fit: cover; border: 2px solid var(--primary-accent);" alt="Coach">
+                  <div>
+                    <h5 class="text-white font-weight-800 mb-1">Sarah Jenkins</h5>
+                    <span class="text-warning fs-8 font-weight-700">SWIMMING DIRECTOR</span>
+                  </div>
+                </div>
+                <p class="text-muted fs-8 mb-3">Olympic conditioning specialist focusing on stroke mechanics, hydrodynamics, and stamina.</p>
+                <div class="d-flex justify-content-between text-muted fs-8 border-top pt-3 border-secondary">
+                  <span>Assigned: <strong>32 Athletes</strong></span>
+                  <span>Rating: <strong class="text-warning">5.0 ★</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <div class="p-4 rounded-4" style="background: var(--card-dark); border: 1px solid var(--border-color);">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <img src="assets/images/coach-3.webp" class="rounded-circle" style="width: 54px; height: 54px; object-fit: cover; border: 2px solid var(--primary-accent);" alt="Coach">
+                  <div>
+                    <h5 class="text-white font-weight-800 mb-1">Robert Taylor</h5>
+                    <span class="text-warning fs-8 font-weight-700">STRENGTH & CONDITIONING</span>
+                  </div>
+                </div>
+                <p class="text-muted fs-8 mb-3">Certified CSCS physical performance coach specializing in vertical power and plyometrics.</p>
+                <div class="d-flex justify-content-between text-muted fs-8 border-top pt-3 border-secondary">
+                  <span>Assigned: <strong>65 Athletes</strong></span>
+                  <span>Rating: <strong class="text-warning">4.8 ★</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: TEAMS MANAGEMENT -->
+      <div id="tab-teams" class="dashboard-tab-content" style="display: none;">
+        <div class="db-section-card text-start">
+          <div class="db-section-header flex-wrap gap-3 mb-4">
+            <div>
+              <h3 class="db-section-title">Division Teams & Rosters</h3>
+              <p class="text-muted fs-8 mb-0">Active squad divisions, championship standings, and roster capacity.</p>
+            </div>
+            <a href="404.html" class="btn-stackly btn-stackly-primary px-4 py-2 fs-8"><i class="fa-solid fa-people-group me-2"></i>Create New Team</a>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="p-4 rounded-4 text-center" style="background: var(--card-dark); border: 1px solid var(--border-color);">
+                <img src="assets/logos/team-cygnus.svg" alt="Cygnus" style="height: 60px;" class="mb-3">
+                <h4 class="text-white font-weight-800 mb-1">Team Cygnus</h4>
+                <span class="text-warning fs-8 font-weight-700">DIVISION A • VOLLEYBALL</span>
+                <div class="my-3 py-2 px-3 rounded bg-dark d-flex justify-content-around text-muted fs-8">
+                  <div>ROSTER: <strong>14/16</strong></div>
+                  <div>WIN RATE: <strong class="text-success">85%</strong></div>
+                </div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline w-100 py-2 fs-8">Manage Squad</a>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="p-4 rounded-4 text-center" style="background: var(--card-dark); border: 1px solid var(--border-color);">
+                <img src="assets/logos/team-spike.svg" alt="Spike" style="height: 60px;" class="mb-3">
+                <h4 class="text-white font-weight-800 mb-1">Spike Warriors</h4>
+                <span class="text-warning fs-8 font-weight-700">DIVISION A • BASKETBALL</span>
+                <div class="my-3 py-2 px-3 rounded bg-dark d-flex justify-content-around text-muted fs-8">
+                  <div>ROSTER: <strong>12/12</strong></div>
+                  <div>WIN RATE: <strong class="text-success">92%</strong></div>
+                </div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline w-100 py-2 fs-8">Manage Squad</a>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="p-4 rounded-4 text-center" style="background: var(--card-dark); border: 1px solid var(--border-color);">
+                <img src="assets/logos/team-centaurus.svg" alt="Centaurus" style="height: 60px;" class="mb-3">
+                <h4 class="text-white font-weight-800 mb-1">Centaurus Strikers</h4>
+                <span class="text-warning fs-8 font-weight-700">PREMIER • FOOTBALL</span>
+                <div class="my-3 py-2 px-3 rounded bg-dark d-flex justify-content-around text-muted fs-8">
+                  <div>ROSTER: <strong>22/25</strong></div>
+                  <div>WIN RATE: <strong class="text-success">78%</strong></div>
+                </div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline w-100 py-2 fs-8">Manage Squad</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SETTINGS -->
+      <div id="tab-settings" class="dashboard-tab-content" style="display: none;">
+        <div class="db-section-card text-start" style="max-width: 800px;">
+          <div class="db-section-header mb-4">
+            <h3 class="db-section-title">Platform Admin Settings</h3>
+          </div>
+
+          <form onsubmit="event.preventDefault(); alert('Settings saved successfully!');">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label text-muted fs-8">Logged In Name</label>
+                <input type="text" id="setting-user-name" class="form-control bg-dark text-white border-secondary" value="Admin Director" readonly style="background: rgba(255,184,0,0.05) !important; border-color: rgba(255,184,0,0.3) !important;">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted fs-8">Logged In Email</label>
+                <input type="email" id="setting-user-email" class="form-control bg-dark text-white border-secondary" value="admin@stacklysports.com" readonly style="background: rgba(255,184,0,0.05) !important; border-color: rgba(255,184,0,0.3) !important;">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-muted fs-8">Platform Organization Name</label>
+              <input type="text" class="form-control bg-dark text-white border-secondary" value="Stackly Sports Coaching Ecosystem">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-muted fs-8">Telemetry Gateway API Key</label>
+              <input type="password" class="form-control bg-dark text-white border-secondary" value="sk_live_stackly994828193821">
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label text-muted fs-8">Notification Preferences</label>
+              <div class="d-flex flex-column gap-2 fs-8 text-white">
+                <label><input type="checkbox" checked class="me-2"> Send automatic telemetry alerts to coaches</label>
+                <label><input type="checkbox" checked class="me-2"> Notify athletes upon session confirmation</label>
+                <label><input type="checkbox" class="me-2"> Enable daily automated backup log</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-stackly btn-stackly-primary px-5 py-3 fs-8">Save Configuration</button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- JS CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+
+  <!-- TAB SWITCHING LOGIC -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabLinks = document.querySelectorAll('.sidebar-link[data-tab]');
+      const tabContents = document.querySelectorAll('.dashboard-tab-content');
+      const pageTitle = document.getElementById('page-tab-title');
+      const pageSubtitle = document.getElementById('page-tab-subtitle');
+
+      const tabMetaData = {
+        'tab-dashboard': { title: 'Management Dashboard', subtitle: 'System metrics, bookings overview, and league parameters.' },
+        'tab-athletes': { title: 'Athlete Directory', subtitle: 'Manage registered athletes, performance cards, and telemetry status.' },
+        'tab-coaches': { title: 'Coaching Staff Directory', subtitle: 'Assigned certified coaches, specialties, and athlete loads.' },
+        'tab-teams': { title: 'Division Teams', subtitle: 'Championship division rosters, win rates, and squad management.' },
+        'tab-settings': { title: 'Platform Settings', subtitle: 'System configuration, API keys, and notification parameters.' }
+      };
+
+      const switchTab = (targetId) => {
+        tabLinks.forEach(link => {
+          if (link.getAttribute('data-tab') === targetId) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+
+        tabContents.forEach(content => {
+          if (content.id === targetId) {
+            content.style.display = 'block';
+            content.classList.add('active');
+          } else {
+            content.style.display = 'none';
+            content.classList.remove('active');
+          }
+        });
+
+        if (tabMetaData[targetId] && pageTitle && pageSubtitle) {
+          pageTitle.textContent = tabMetaData[targetId].title;
+          pageSubtitle.textContent = tabMetaData[targetId].subtitle;
+        }
+      };
+
+      tabLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetTab = link.getAttribute('data-tab');
+          if (targetTab) {
+            switchTab(targetTab);
+            window.location.hash = link.getAttribute('href');
+          }
+        });
+      });
+
+      // Hash-based tab opening on load
+      const hash = window.location.hash;
+      if (hash) {
+        const matchedLink = document.querySelector(`.sidebar-link[href="${hash}"]`);
+        if (matchedLink) {
+          const targetTab = matchedLink.getAttribute('data-tab');
+          if (targetTab) switchTab(targetTab);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

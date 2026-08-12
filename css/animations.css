@@ -1,0 +1,102 @@
+/* ========================================
+   CUSTOM ANIMATIONS
+   ======================================== */
+
+/* Marquee / Ticker */
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-content { animation: tickerScroll 22s linear infinite; }
+.sports-ticker-bar:hover .ticker-content { animation-play-state: paused; }
+
+/* Float bobs */
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scale in */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Slide from left */
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Spin */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Badge pulse */
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* Scroll pulse */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Card hero float */
+@keyframes heroCardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Shimmer (for loading states) */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--secondary-dark) 0px, rgba(255,255,255,0.04) 40px, var(--secondary-dark) 80px);
+  background-size: 400px;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Number counter */
+.stat-num, .impact-num {
+  display: inline-block;
+  transition: none;
+}
+
+/* Glow pulse */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,184,0,0.15); }
+  50% { box-shadow: 0 0 40px rgba(255,184,0,0.35); }
+}
+.glow-pulse { animation: glowPulse 2.5s ease-in-out infinite; }
+
+/* AOS-like utility classes (fallback when GSAP unavailable) */
+[data-aos] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-aos="fade-left"] { transform: translateX(20px); }
+[data-aos="fade-left"].aos-animate { transform: translateX(0); }
+[data-aos="fade-right"] { transform: translateX(-20px); }
+[data-aos="fade-right"].aos-animate { transform: translateX(0); }
+[data-aos="fade-down"] { transform: translateY(-20px); }
+[data-aos="fade-down"].aos-animate { transform: translateY(0); }

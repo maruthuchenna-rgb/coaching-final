@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly Sports Coaching Platform - Elite Multi-Sport Training</title>
+  <meta name="description" content="Stackly Sports is a premium sports coaching platform offering elite multi-sport training, athlete development, and tournament management across football, basketball, athletics, tennis, swimming, and more.">
+  
+  <!-- CSS CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dark-theme">
+
+  <!-- PAGE PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="brand-logo"><img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;"></div>
+    <div class="preloader-spinner"></div>
+  </div>
+
+  <!-- PAGE WIPER FOR TRANSITIONS -->
+  <div id="transition-wipe" class="page-transition-wipe"></div>
+
+  <!-- GLOBAL STICKY HEADER -->
+  <header class="stackly-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+      
+      <nav class="d-none d-lg-block">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="our-sports.html" class="nav-link">Our Sports</a></li>
+          <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-right">
+        <div class="header-actions d-none d-md-flex">
+          <a href="login.html" class="header-link-login">Login</a>
+          <a href="signup.html" class="btn-stackly btn-stackly-primary px-4 py-2">Get Started</a>
+        </div>
+        <button id="hamburger-btn" class="hamburger-btn d-lg-none" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION MENU OVERLAY -->
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay">
+    <button id="mobile-menu-close" class="mobile-menu-close" aria-label="Close Menu">
+      <i class="fa fa-times"></i>
+    </button>
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link active">Home</a></li>
+      <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">About</a></li>
+      <li class="mobile-nav-item"><a href="our-sports.html" class="mobile-nav-link">Our Sports</a></li>
+      <li class="mobile-nav-item"><a href="services.html" class="mobile-nav-link">Services</a></li>
+      <li class="mobile-nav-item"><a href="blog.html" class="mobile-nav-link">Blog</a></li>
+      <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-auth">
+      <a href="login.html" class="mobile-btn-login">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </a>
+      <a href="signup.html" class="mobile-btn-signup">
+        <i class="fa-solid fa-user-plus"></i> Get Started
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="home-hero-section">
+    
+    <!-- Background Image Slider -->
+    <div class="hero-bg-image">
+      <img src="assets/images/hero-bg-1.webp" alt="Sports Arena - Football" class="hero-slide-bg active" loading="eager">
+      <img src="assets/images/hero-bg-2.webp" alt="Sports Arena - Basketball" class="hero-slide-bg">
+      <img src="assets/images/hero-bg-3.webp" alt="Sports Arena - Athletics" class="hero-slide-bg">
+      <img src="assets/images/sports-hero-bg.webp" alt="Sports Arena - Baseball" class="hero-slide-bg">
+      <img src="assets/images/sport-tennis.webp" alt="Sports Arena - Tennis" class="hero-slide-bg">
+      <div class="hero-bg-overlay"></div>
+    </div>
+    
+    <!-- Floating Sport Icons -->
+    <div class="hero-floating-icons">
+      <div class="float-icon float-icon-1"><i class="fas fa-futbol"></i></div>
+      <div class="float-icon float-icon-2"><i class="fas fa-basketball-ball"></i></div>
+      <div class="float-icon float-icon-3"><i class="fas fa-running"></i></div>
+      <div class="float-icon float-icon-4"><i class="fas fa-swimmer"></i></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="container hero-content-container">
+      <div class="row align-items-center min-vh-100">
+        <div class="col-lg-7 hero-text-col order-2 order-lg-1">
+          
+          <div class="hero-badge" data-aos="fade-down">
+            <span class="badge-dot"></span>
+            <span>Elite Multi-Sport Coaching Platform</span>
+          </div>
+
+          <h1 class="hero-headline" data-aos="fade-up" data-aos-delay="100">
+            Train Like<br>
+            <span class="hero-headline-accent">Champions</span><br>
+            <span class="hero-headline-outline">Perform Like</span><br>
+            <span class="hero-headline-accent">Legends</span>
+          </h1>
+
+          <p class="hero-subtext" data-aos="fade-up" data-aos-delay="200">
+            A world-class sports coaching platform connecting elite coaches with aspiring athletes across 10+ disciplines. Structured programs, live training sessions, and tournament management.
+          </p>
+
+          <div class="hero-cta-group" data-aos="fade-up" data-aos-delay="300">
+            <a href="404.html" class="btn-stackly btn-stackly-primary btn-hero-primary">
+              <i class="fas fa-trophy me-2"></i>
+              Explore Programs
+            </a>
+            <a href="404.html" class="btn-stackly btn-stackly-outline btn-hero-secondary">
+              <i class="fas fa-play-circle me-2"></i>
+              Watch Story
+            </a>
+          </div>
+
+          <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+            <div class="stat-item">
+              <span class="stat-num" data-count="1200">0</span>
+              <span class="stat-plus">+</span>
+              <span class="stat-label">Athletes Coached</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num" data-count="85">0</span>
+              <span class="stat-plus">+</span>
+              <span class="stat-label">Expert Coaches</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num" data-count="10">0</span>
+              <span class="stat-plus">+</span>
+              <span class="stat-label">Sports Disciplines</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-lg-5 hero-image-col order-1 order-lg-2" data-aos="fade-left" data-aos-delay="200">
+          <div class="hero-athlete-card">
+            <video src="assets/videos/1(1).mp4" class="hero-athlete-img active" loop muted playsinline></video>
+            <video src="assets/videos/1(2).mp4" class="hero-athlete-img" loop muted playsinline></video>
+            <video src="assets/videos/1(3).mp4" class="hero-athlete-img" loop muted playsinline></video>
+            <video src="assets/videos/1(4).mp4" class="hero-athlete-img" loop muted playsinline></video>
+            <video src="assets/videos/5.mp4" class="hero-athlete-img" loop muted playsinline></video>
+            
+            <!-- Floating info cards -->
+            <div class="hero-info-card hero-info-card-tl">
+              <i class="fas fa-medal"></i>
+              <div>
+                <strong>Championship Level</strong>
+                <span>Certified Programs</span>
+              </div>
+            </div>
+            <div class="hero-info-card hero-info-card-br">
+              <i class="fas fa-chart-line"></i>
+              <div>
+                <strong>98% Success Rate</strong>
+                <span>Athlete Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="hero-scroll-indicator">
+      <div class="scroll-text">Scroll Down</div>
+      <div class="scroll-line"></div>
+    </div>
+
+  </section>
+
+  <!-- ===== MARQUEE SPORTS TICKER ===== -->
+  <div class="sports-ticker-bar">
+    <div class="ticker-content">
+      <span><i class="fas fa-futbol"></i> Football</span>
+      <span><i class="fas fa-basketball-ball"></i> Basketball</span>
+      <span><i class="fas fa-running"></i> Athletics</span>
+      <span><i class="fas fa-swimmer"></i> Swimming</span>
+      <span><i class="fas fa-table-tennis"></i> Tennis</span>
+      <span><i class="fas fa-dumbbell"></i> Strength</span>
+      <span><i class="fas fa-futbol"></i> Football</span>
+      <span><i class="fas fa-basketball-ball"></i> Basketball</span>
+      <span><i class="fas fa-running"></i> Athletics</span>
+      <span><i class="fas fa-swimmer"></i> Swimming</span>
+      <span><i class="fas fa-table-tennis"></i> Tennis</span>
+      <span><i class="fas fa-dumbbell"></i> Strength</span>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT PREVIEW SECTION ===== -->
+  <section class="about-preview-section section-padding">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="about-img-grid">
+            <div class="img-grid-main img-reveal-wrapper">
+              <div class="img-reveal-overlay"></div>
+              <img src="assets/images/coaching-session.webp" alt="Coaching Session" loading="lazy">
+            </div>
+            <div class="img-grid-secondary img-reveal-wrapper">
+              <div class="img-reveal-overlay"></div>
+              <img src="assets/images/gym-training.webp" alt="Gym Training" loading="lazy">
+            </div>
+            <!-- Experience Badge -->
+            <div class="about-exp-badge">
+              <span class="exp-number">15</span>
+              <span class="exp-text">Years of<br>Excellence</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <span class="label-uppercase">About Stackly Sports</span>
+          <h2 class="section-title">Your Partner in<br>Athletic Excellence</h2>
+          <p class="section-desc">
+            Stackly Sports is more than a coaching platform — it's a comprehensive ecosystem where athletes grow, coaches inspire, and champions are made. Founded on the belief that world-class coaching should be accessible to every aspiring athlete.
+          </p>
+          
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="feature-body">
+                <h5>Expert Coaching Staff</h5>
+                <p>85+ certified coaches across 10+ sports disciplines with proven track records.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-chart-bar"></i>
+              </div>
+              <div class="feature-body">
+                <h5>Data-Driven Training</h5>
+                <p>Performance analytics and personalized training plans tailored to each athlete.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+              <div class="feature-body">
+                <h5>Tournament Management</h5>
+                <p>End-to-end tournament organization, registration, and live scoring systems.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="404.html" class="btn-stackly btn-stackly-primary mt-4">
+            Discover Our Story <i class="fas fa-arrow-right ms-2"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPORTS DISCIPLINES SECTION ===== -->
+  <section class="sports-section section-padding dark-section">
+    <div class="container">
+      
+      <div class="section-header text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">What We Coach</span>
+        <h2 class="section-title">Multi-Sport<br>Training Platform</h2>
+        <p class="section-desc mx-auto" style="max-width:600px;">
+          From elite football academies to swimming clinics, we offer expert coaching across a wide range of sports disciplines.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Sport Card 1 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="sport-card">
+            <div class="sport-card-img">
+              <img src="assets/images/tennis-player.webp" alt="Football Coaching" loading="lazy">
+              <div class="sport-card-overlay"></div>
+              <div class="sport-icon-wrap"><i class="fas fa-futbol"></i></div>
+            </div>
+            <div class="sport-card-body">
+              <h4>Football</h4>
+              <p>Tactical drills, technique improvement, fitness conditioning, and team strategy sessions.</p>
+              <a href="404.html" class="sport-learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sport Card 2 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="sport-card">
+            <div class="sport-card-img">
+              <img src="assets/images/sport-basketball.webp" alt="Basketball Coaching" loading="lazy">
+              <div class="sport-card-overlay"></div>
+              <div class="sport-icon-wrap"><i class="fas fa-basketball-ball"></i></div>
+            </div>
+            <div class="sport-card-body">
+              <h4>Basketball</h4>
+              <p>Ball handling, shooting mechanics, defensive strategies, and full-court game simulations.</p>
+              <a href="404.html" class="sport-learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sport Card 3 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="sport-card">
+            <div class="sport-card-img">
+              <img src="assets/images/sport-athletics.webp" alt="Athletics Coaching" loading="lazy">
+              <div class="sport-card-overlay"></div>
+              <div class="sport-icon-wrap"><i class="fas fa-running"></i></div>
+            </div>
+            <div class="sport-card-body">
+              <h4>Athletics</h4>
+              <p>Sprint training, long-distance endurance, jumping events, and biomechanical analysis.</p>
+              <a href="404.html" class="sport-learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sport Card 4 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="sport-card">
+            <div class="sport-card-img">
+              <img src="assets/images/sport-swimming.webp" alt="Swimming Coaching" loading="lazy">
+              <div class="sport-card-overlay"></div>
+              <div class="sport-icon-wrap"><i class="fas fa-swimmer"></i></div>
+            </div>
+            <div class="sport-card-body">
+              <h4>Swimming</h4>
+              <p>Stroke technique refinement, competitive race training, and strength-in-water programs.</p>
+              <a href="404.html" class="sport-learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sport Card 5 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="sport-card">
+            <div class="sport-card-img">
+              <img src="assets/images/sport-tennis.webp" alt="Tennis Coaching" loading="lazy">
+              <div class="sport-card-overlay"></div>
+              <div class="sport-icon-wrap"><i class="fas fa-table-tennis"></i></div>
+            </div>
+            <div class="sport-card-body">
+              <h4>Tennis</h4>
+              <p>Serve mastery, rally precision, match strategy, and mental game coaching sessions.</p>
+              <a href="404.html" class="sport-learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sport Card 6 - CTA -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="sport-card sport-card-cta">
+            <div class="sport-cta-content">
+              <i class="fas fa-plus-circle"></i>
+              <h4>5 More Sports</h4>
+              <p>Cricket, Badminton, Strength & Conditioning, Yoga, Boxing & more awaiting you.</p>
+              <a href="404.html" class="btn-stackly btn-stackly-primary mt-3">View All Sports</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== COACHES SECTION ===== -->
+  <section class="coaches-section section-padding">
+    <div class="container">
+      
+      <div class="section-header text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">Our Coaching Staff</span>
+        <h2 class="section-title">Meet the Experts<br>Behind Champions</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="coach-card">
+            <div class="coach-img-wrap">
+              <img src="assets/images/sports-coach.webp" alt="Coach Marcus Williams" loading="lazy">
+              <div class="coach-img-overlay">
+                <div class="coach-socials">
+                  <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                  <a href="404.html" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                  <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="coach-info">
+              <h5>Marcus Williams</h5>
+              <span>Head Football Coach</span>
+              <div class="coach-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span>(4.9)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="coach-card">
+            <div class="coach-img-wrap">
+              <img src="assets/images/football-coach.webp" alt="Coach Sarah Chen" loading="lazy">
+              <div class="coach-img-overlay">
+                <div class="coach-socials">
+                  <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                  <a href="404.html" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                  <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="coach-info">
+              <h5>Sarah Chen</h5>
+              <span>Athletics & Conditioning</span>
+              <div class="coach-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span>(4.8)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="coach-card">
+            <div class="coach-img-wrap">
+              <img src="assets/images/basketball-coach.webp" alt="Coach James Okafor" loading="lazy">
+              <div class="coach-img-overlay">
+                <div class="coach-socials">
+                  <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                  <a href="404.html" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                  <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="coach-info">
+              <h5>James Okafor</h5>
+              <span>Basketball Head Coach</span>
+              <div class="coach-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                <span>(4.7)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5" data-aos="fade-up">
+        <a href="404.html" class="btn-stackly btn-stackly-outline">
+          View All 85+ Coaches <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SERVICES / PROGRAMS SECTION ===== -->
+  <section class="services-highlight-section section-padding dark-section">
+    <div class="container">
+
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5" data-aos="fade-right">
+          <span class="label-uppercase">Training Programs</span>
+          <h2 class="section-title">Built for Every<br>Level of Athlete</h2>
+          <p class="section-desc">
+            Whether you're a beginner or a national-level competitor, Stackly has a program engineered for your goals. Science-backed, coach-designed, results-proven.
+          </p>
+          <a href="404.html" class="btn-stackly btn-stackly-primary mt-4">
+            Explore All Programs
+          </a>
+        </div>
+
+        <div class="col-lg-7" data-aos="fade-left">
+          <div class="programs-grid">
+            <div class="program-item">
+              <div class="program-num">01</div>
+              <div class="program-body">
+                <h5>Youth Development</h5>
+                <p>Foundation-first programs for ages 6–16 covering fundamentals, sportsmanship, and skill-building.</p>
+              </div>
+              <a href="404.html" class="circle-arrow-btn"><i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="program-item">
+              <div class="program-num">02</div>
+              <div class="program-body">
+                <h5>Elite Performance Training</h5>
+                <p>High-intensity regimens for competitive athletes aiming for regional, national, or international competitions.</p>
+              </div>
+              <a href="404.html" class="circle-arrow-btn"><i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="program-item">
+              <div class="program-num">03</div>
+              <div class="program-body">
+                <h5>1-on-1 Personal Coaching</h5>
+                <p>Personalized attention from an assigned expert coach with custom training schedules and nutrition guidance.</p>
+              </div>
+              <a href="404.html" class="circle-arrow-btn"><i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="program-item">
+              <div class="program-num">04</div>
+              <div class="program-body">
+                <h5>Tournament Management</h5>
+                <p>Complete tournament administration — from bracket creation to live scoring and awards management.</p>
+              </div>
+              <a href="404.html" class="circle-arrow-btn"><i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS IMPACT SECTION ===== -->
+  <section class="stats-section section-padding">
+    <div class="container">
+      <div class="stats-banner" data-aos="fade-up">
+        <div class="stats-banner-bg">
+          <img src="assets/images/track-athlete.webp" alt="Sports Performance Background" loading="lazy">
+          <div class="stats-banner-overlay"></div>
+        </div>
+        <div class="stats-banner-content">
+          <div class="row g-4 text-center">
+            <div class="col-6 col-lg-3">
+              <div class="impact-stat">
+                <span class="impact-num" data-count="1200">0</span><span class="impact-plus">+</span>
+                <p>Athletes Enrolled</p>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="impact-stat">
+                <span class="impact-num" data-count="85">0</span><span class="impact-plus">+</span>
+                <p>Expert Coaches</p>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="impact-stat">
+                <span class="impact-num" data-count="320">0</span><span class="impact-plus">+</span>
+                <p>Tournaments Organized</p>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="impact-stat">
+                <span class="impact-num" data-count="15">0</span><span class="impact-plus">+</span>
+                <p>Years of Excellence</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STACKLY TELEMETRY CENTER ===== -->
+  <section class="telemetry-section section-padding">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <span class="label-uppercase">Smart Analytics</span>
+          <h2 class="section-title">AI Telemetry &<br>Performance Center</h2>
+          <p class="section-desc">
+            Experience the future of coaching. Our proprietary tracking ecosystem records over 50 variables in real-time, delivering immediate biomechanical reports to your coaching staff.
+          </p>
+          <div class="about-features mb-0">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-heartbeat"></i></div>
+              <div class="feature-body">
+                <h5>Vitals & Biometric Tracking</h5>
+                <p>Monitor cardiovascular performance, stamina recovery rate, and muscle strain thresholds.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-video"></i></div>
+              <div class="feature-body">
+                <h5>3D Biomechanical Capture</h5>
+                <p>High-speed camera overlays detect posture shifts, execution lag, and joints alignment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="telemetry-dashboard">
+            <div class="telemetry-header-bar">
+              <div class="telemetry-title">
+                <span class="telemetry-status-dot"></span>
+                STACKLY TELEMETRY NODE // ACT-901
+              </div>
+              <div style="font-size:0.75rem; color:rgba(255,255,255,0.45); font-family:monospace;">STABLE SYNC</div>
+            </div>
+
+            <div class="telemetry-grid">
+              <!-- Radar Target Widget -->
+              <div class="telemetry-card-widget">
+                <div class="widget-title">Active Tracking Map</div>
+                <div class="radar-court-container">
+                  <div class="radar-sweep"></div>
+                  <div class="radar-court-lines"></div>
+                  <div class="radar-target-dot radar-dot-1"></div>
+                  <div class="radar-target-dot radar-dot-2"></div>
+                  <div class="radar-target-dot radar-dot-3"></div>
+                </div>
+              </div>
+
+              <!-- Biometric ECG Wave Widget -->
+              <div class="telemetry-card-widget">
+                <div class="widget-title">ECG Heart Rate Wave</div>
+                <div class="heartbeat-wave-wrap">
+                  <svg viewBox="0 0 200 80" width="100%" height="100%">
+                    <path id="telemetry-heart-path" d="M 0,40 L 40,40 L 50,20 L 60,60 L 70,40 L 100,40 L 110,10 L 120,70 L 130,40 L 170,40 L 180,30 L 190,50 L 200,40" fill="none" stroke="url(#accent-gradient)" stroke-width="2.5" stroke-dasharray="1000" stroke-dashoffset="1000"></path>
+                    <defs>
+                      <linearGradient id="accent-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ffb800" />
+                        <stop offset="100%" stop-color="#ff6b00" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="heart-rate-metrics">
+                  <div class="heart-metric-box">
+                    <span class="heart-metric-val" id="telemetry-hr-val">74</span>
+                    <span class="heart-metric-lbl">BPM</span>
+                  </div>
+                  <div class="heart-metric-box">
+                    <span class="heart-metric-val" id="telemetry-hr-peak">168</span>
+                    <span class="heart-metric-lbl">Peak</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Biomechanics Progress Bars Widget -->
+              <div class="telemetry-card-widget" style="grid-column: span 2;">
+                <div class="widget-title">Biomechanical Precision Rates</div>
+                <div class="analytics-bars">
+                  <div class="telemetry-progress-item">
+                    <div class="telemetry-progress-labels">
+                      <span class="telemetry-progress-name">Force Output Symmetry</span>
+                      <span class="telemetry-progress-pct" data-target-pct="92%">0%</span>
+                    </div>
+                    <div class="telemetry-progress-bar-bg">
+                      <div class="telemetry-progress-fill" id="fill-symmetry"></div>
+                    </div>
+                  </div>
+                  <div class="telemetry-progress-item">
+                    <div class="telemetry-progress-labels">
+                      <span class="telemetry-progress-name">Execution Acceleration</span>
+                      <span class="telemetry-progress-pct" data-target-pct="86%">0%</span>
+                    </div>
+                    <div class="telemetry-progress-bar-bg">
+                      <div class="telemetry-progress-fill" id="fill-acceleration"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS SECTION ===== -->
+  <section class="testimonials-section section-padding dark-section">
+    <div class="container">
+      
+      <div class="section-header text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">Athlete Reviews</span>
+        <h2 class="section-title">What Champions Say<br>About Stackly</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="testimonial-card">
+            <div class="testimonial-rating">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Stackly transformed my football career. The coaching quality and structured training programs are unlike anything I've experienced. Within 6 months, I earned my first national selection call."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="assets/images/football-player.webp" alt="Arjun Mehta" loading="lazy">
+              </div>
+              <div class="author-info">
+                <strong>Arjun Mehta</strong>
+                <span>National U-21 Football Team</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="testimonial-card testimonial-card-featured">
+            <div class="testimonial-rating">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"The data analytics and personalized feedback from my swimming coach helped me shave 3 seconds off my 100m butterfly time. Stackly is the real deal for serious athletes."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="assets/images/swimming-athlete.webp" alt="Priya Sharma" loading="lazy">
+              </div>
+              <div class="author-info">
+                <strong>Priya Sharma</strong>
+                <span>State Swimming Champion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="testimonial-card">
+            <div class="testimonial-rating">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="testimonial-text">"As a parent, I love how Stackly's youth program builds not just athletic skills, but discipline and teamwork values in my son. The coaches are amazing mentors."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="assets/images/track-athlete.webp" alt="Ravi Kumar" loading="lazy">
+              </div>
+              <div class="author-info">
+                <strong>Ravi Kumar</strong>
+                <span>Parent of Youth Athlete</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== LATEST BLOG POSTS ===== -->
+  <section class="blog-preview-section section-padding">
+    <div class="container">
+      
+      <div class="section-header d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3" data-aos="fade-up">
+        <div>
+          <span class="label-uppercase">Coaching Insights</span>
+          <h2 class="section-title">Latest from<br>the Stackly Blog</h2>
+        </div>
+        <a href="blog.html" class="btn-stackly btn-stackly-outline">
+          All Articles <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="0">
+          <article class="blog-card blog-card-featured">
+            <div class="blog-card-img">
+              <img src="assets/images/blog-post-1.webp" alt="Sports Nutrition Guide" loading="lazy">
+              <div class="blog-card-overlay"></div>
+              <span class="blog-tag">Nutrition</span>
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-meta">
+                <span><i class="fas fa-calendar me-1"></i>August 5, 2026</span>
+                <span><i class="fas fa-clock me-1"></i>5 min read</span>
+              </div>
+              <h4 class="blog-title">The Science of Sports Nutrition for Elite Athletes</h4>
+              <p>How to fuel your body for peak performance, recovery, and longevity — backed by sports science research.</p>
+              <a href="blog.html" class="blog-read-more">Read Article <i class="fas fa-arrow-right ms-1"></i></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="row g-4">
+            <div class="col-12" data-aos="fade-up" data-aos-delay="100">
+              <article class="blog-card blog-card-small">
+                <div class="blog-card-img-small">
+                  <img src="assets/images/blog-post-2.webp" alt="Team Strategy" loading="lazy">
+                </div>
+                <div class="blog-card-body-small">
+                  <span class="blog-tag blog-tag-sm">Tactics</span>
+                  <h5 class="blog-title-sm">Breaking Down Modern Football Defensive Formations</h5>
+                  <div class="blog-meta">
+                    <span><i class="fas fa-calendar me-1"></i>July 28, 2026</span>
+                    <span><i class="fas fa-clock me-1"></i>7 min read</span>
+                  </div>
+                  <a href="blog.html" class="blog-read-more">Read Article <i class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+              </article>
+            </div>
+            <div class="col-12" data-aos="fade-up" data-aos-delay="200">
+              <article class="blog-card blog-card-small">
+                <div class="blog-card-img-small">
+                  <img src="assets/images/blog-post-3.webp" alt="Sports Training Group" loading="lazy">
+                </div>
+                <div class="blog-card-body-small">
+                  <span class="blog-tag blog-tag-sm">Training</span>
+                  <h5 class="blog-title-sm">How to Build an Effective Youth Athlete Training Program</h5>
+                  <div class="blog-meta">
+                    <span><i class="fas fa-calendar me-1"></i>July 18, 2026</span>
+                    <span><i class="fas fa-clock me-1"></i>6 min read</span>
+                  </div>
+                  <a href="blog.html" class="blog-read-more">Read Article <i class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== WEEKLY SCHEDULE PLANNER ===== -->
+  <section class="schedule-planner-section section-padding">
+    <div class="container">
+      
+      <div class="section-header text-center mb-5" data-aos="fade-up">
+        <span class="label-uppercase">Time to Train</span>
+        <h2 class="section-title">Weekly Training Schedule</h2>
+        <p class="section-desc mx-auto" style="max-width:600px;">
+          Find your group slot or individual program time. Active members can reserve slots directly through their dashboard.
+        </p>
+      </div>
+
+      <!-- Day Tabs -->
+      <div class="schedule-tabs-container" data-aos="fade-up">
+        <a href="404.html" class="schedule-tab-btn active" data-day="mon">Monday</a>
+        <a href="404.html" class="schedule-tab-btn" data-day="tue">Tuesday</a>
+        <a href="404.html" class="schedule-tab-btn" data-day="wed">Wednesday</a>
+        <a href="404.html" class="schedule-tab-btn" data-day="thu">Thursday</a>
+        <a href="404.html" class="schedule-tab-btn" data-day="fri">Friday</a>
+        <a href="404.html" class="schedule-tab-btn" data-day="sat">Saturday</a>
+      </div>
+
+      <!-- Schedule Panels -->
+      <div class="schedule-panels-container" data-aos="fade-up" data-aos-delay="100">
+        
+        <!-- Monday Panel -->
+        <div class="schedule-pane active" id="pane-mon">
+          <div class="schedule-grid">
+            
+            <div class="schedule-row">
+              <div class="schedule-time">07:00 AM</div>
+              <div class="schedule-info">
+                <h5>Elite Sprint Drills & Mechanics</h5>
+                <span>Track & Field Facility // Advanced Group</span>
+              </div>
+              <div class="schedule-category cat-athletics">Athletics</div>
+              <div class="schedule-coach">
+                <img src="assets/images/athlete-01.webp" alt="Sarah Chen" class="schedule-coach-img">
+                <span class="schedule-coach-name">Sarah Chen</span>
+              </div>
+              <div>
+                <a href="404.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time::after"></div>
+              <div class="schedule-time">04:30 PM</div>
+              <div class="schedule-info">
+                <h5>Tactical Strategy & Defensive Formations</h5>
+                <span>Main Arena Grass pitch // U-19 Development</span>
+              </div>
+              <div class="schedule-category cat-football">Football</div>
+              <div class="schedule-coach">
+                <img src="assets/images/sports-coach.webp" alt="Marcus Williams" class="schedule-coach-img">
+                <span class="schedule-coach-name">Marcus Williams</span>
+              </div>
+              <div>
+                <a href="404.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tuesday Panel -->
+        <div class="schedule-pane" id="pane-tue">
+          <div class="schedule-grid">
+            
+            <div class="schedule-row">
+              <div class="schedule-time">08:00 AM</div>
+              <div class="schedule-info">
+                <h5>Swimming Stroke Refinement Clinic</h5>
+                <span>Olympic Sized Indoor Pool // All Levels</span>
+              </div>
+              <div class="schedule-category cat-swimming">Swimming</div>
+              <div class="schedule-coach">
+                <img src="assets/images/swimming-athlete.webp" alt="Sarah Chen" class="schedule-coach-img">
+                <span class="schedule-coach-name">Sarah Chen</span>
+              </div>
+              <div>
+                <a href="404.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">05:00 PM</div>
+              <div class="schedule-info">
+                <h5>Shooting Mechanics & Guard Drills</h5>
+                <span>Indoor Hardcourt 2 // Youth Squad</span>
+              </div>
+              <div class="schedule-category cat-basketball">Basketball</div>
+              <div class="schedule-coach">
+                <img src="assets/images/basketball-coach.webp" alt="James Okafor" class="schedule-coach-img">
+                <span class="schedule-coach-name">James Okafor</span>
+              </div>
+              <div>
+                <a href="404.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Wednesday Panel -->
+        <div class="schedule-pane" id="pane-wed">
+          <div class="schedule-grid">
+            
+            <div class="schedule-row">
+              <div class="schedule-time">09:00 AM</div>
+              <div class="schedule-info">
+                <h5>Precision Serve & Backhand Rallies</h5>
+                <span>Outdoor Clay Courts // Intermediate</span>
+              </div>
+              <div class="schedule-category cat-tennis">Tennis</div>
+              <div class="schedule-coach">
+                <img src="assets/images/athlete-01.webp" alt="Sarah Chen" class="schedule-coach-img">
+                <span class="schedule-coach-name">Sarah Chen</span>
+              </div>
+              <div>
+                <a href="404.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">04:00 PM</div>
+              <div class="schedule-info">
+                <h5>Football Academy Drills</h5>
+                <span>Academy Practice Pitch // Under 14s</span>
+              </div>
+              <div class="schedule-category cat-football">Football</div>
+              <div class="schedule-coach">
+                <img src="assets/images/sports-coach.webp" alt="Marcus Williams" class="schedule-coach-img">
+                <span class="schedule-coach-name">Marcus Williams</span>
+              </div>
+              <div>
+                <a href="404.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Thursday Panel -->
+        <div class="schedule-pane" id="pane-thu">
+          <div class="schedule-grid">
+            
+            <div class="schedule-row">
+              <div class="schedule-time">07:00 AM</div>
+              <div class="schedule-info">
+                <h5>Sprint Conditioning & Endurance</h5>
+                <span>Track Arena // Speed Group</span>
+              </div>
+              <div class="schedule-category cat-athletics">Athletics</div>
+              <div class="schedule-coach">
+                <img src="assets/images/athlete-01.webp" alt="Sarah Chen" class="schedule-coach-img">
+                <span class="schedule-coach-name">Sarah Chen</span>
+              </div>
+              <div>
+                <a href="404.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">05:30 PM</div>
+              <div class="schedule-info">
+                <h5>Tactical Full-Court Simulation</h5>
+                <span>Indoor Hardcourt 1 // League Team</span>
+              </div>
+              <div class="schedule-category cat-basketball">Basketball</div>
+              <div class="schedule-coach">
+                <img src="assets/images/basketball-coach.webp" alt="James Okafor" class="schedule-coach-img">
+                <span class="schedule-coach-name">James Okafor</span>
+              </div>
+              <div>
+                <a href="404.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Friday Panel -->
+        <div class="schedule-pane" id="pane-fri">
+          <div class="schedule-grid">
+            
+            <div class="schedule-row">
+              <div class="schedule-time">08:00 AM</div>
+              <div class="schedule-info">
+                <h5>Cardio & High-Intensity Conditioning</h5>
+                <span>Performance Gym // Advanced Core</span>
+              </div>
+              <div class="schedule-category cat-athletics">Athletics</div>
+              <div class="schedule-coach">
+                <img src="assets/images/athlete-01.webp" alt="Sarah Chen" class="schedule-coach-img">
+                <span class="schedule-coach-name">Sarah Chen</span>
+              </div>
+              <div>
+                <a href="signup.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">04:30 PM</div>
+              <div class="schedule-info">
+                <h5>Olympic Stroke Strategy Seminars</h5>
+                <span>Pool Complex Gallery // Speed Swimming</span>
+              </div>
+              <div class="schedule-category cat-swimming">Swimming</div>
+              <div class="schedule-coach">
+                <img src="assets/images/sports-coach.webp" alt="Marcus Williams" class="schedule-coach-img">
+                <span class="schedule-coach-name">Marcus Williams</span>
+              </div>
+              <div>
+                <a href="signup.html" class="btn-stackly btn-stackly-primary btn-schedule-book">Book Slot</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Saturday Panel -->
+        <div class="schedule-pane" id="pane-sat">
+          <div class="schedule-grid">
+            
+            <div class="schedule-row" style="grid-template-columns: 100px 2.5fr 1fr 120px;">
+              <div class="schedule-time">09:00 AM</div>
+              <div class="schedule-info">
+                <h5>Open Championship Division Matchday</h5>
+                <span>Main Arena Complex // Public & Member Event</span>
+              </div>
+              <div class="schedule-category cat-football">Football / Basketball</div>
+              <div>
+                <a href="404.html" class="btn-stackly btn-stackly-outline btn-schedule-book">Get Tickets</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta-section section-padding dark-section">
+    <div class="container">
+      <div class="cta-wrapper" data-aos="fade-up">
+        <div class="cta-glow"></div>
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="label-uppercase">Join Stackly Today</span>
+            <h2 class="cta-title">Ready to Unleash<br>Your Athletic Potential?</h2>
+            <p>Join 1,200+ athletes already training with the best coaches in the country. Your journey to greatness starts here.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="404.html" class="btn-stackly btn-stackly-primary btn-lg-cta">
+              Start Your Journey <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+            <br>
+            <a href="404.html" class="mt-3 d-inline-block" style="color: rgba(255,255,255,0.6); font-size:0.85rem;">
+              Or contact us first →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GLOBAL FOOTER ===== -->
+  <footer class="stackly-footer">
+    <div class="container">
+      <div class="row g-5">
+
+        <div class="col-lg-4">
+          <a href="index.html" class="brand-logo">
+       <img src="stackly_.webp" alt="Stackly Sports Logo" style="height: 45px; width: auto;">
+      </a>
+          <p class="footer-desc">A world-class sports coaching platform empowering athletes, coaches, and teams to achieve peak performance.</p>
+          <div class="footer-socials">
+            <a href="404.html" class="footer-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="our-sports.html">Our Sports</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <p class="footer-title">Sports</p>
+          <ul class="footer-links">
+            <li><a href="404.html">Football</a></li>
+            <li><a href="404.html">Basketball</a></li>
+            <li><a href="404.html">Athletics</a></li>
+            <li><a href="404.html">Swimming</a></li>
+            <li><a href="404.html">Tennis</a></li>
+            <li><a href="404.html">View All</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <p class="footer-title">Contact Us</p>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>14 Champions Way, Sports City,<br>Mumbai, India 400001</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-phone-alt"></i>
+              <span>+91 98765 43210</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>hello@stacklysports.com</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <p class="mb-0">&copy; 2026 Stackly Sports Coaching Platform. All rights reserved.</p>
+        <div class="d-flex gap-4">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Service</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+
+</body>
+</html>
